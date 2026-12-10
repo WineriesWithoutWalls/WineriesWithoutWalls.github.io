@@ -252,7 +252,6 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 <section data-view="about" class="sec page about" hidden>
   <div class="wrap">
     <h1>Wineries with no walls, and <em>a lot</em> of friends</h1>
-    <p class="note" style="margin-top:14px">Draft copy for the group to edit.</p>
     <div class="cols">
       <div>
         <p>We're a group of small Finger Lakes wine producers. Most of us have day jobs in New York's wine industry, as winemakers, cellar hands and tasting room staff at other wineries. Our own labels get made after hours, in rented space and borrowed corners of other people's cellars.</p>
@@ -402,7 +401,7 @@ function fromGoogle(it){
   const loc=String(it.location||""),parts=loc.split(",").map(x=>x.trim()).filter(Boolean);
   const town=field("Town")||Object.keys(TOWNS).find(t=>loc.toLowerCase().includes(t.toLowerCase()))||"";
   const pin=(field("Pin").match(/-?\d+(\.\d+)?/g)||[]).map(Number);
-  return {title:it.summary||"Pop-up",date:dt.slice(0,10),start:s.dateTime?dt.slice(11,16):"",end:en.dateTime?en.dateTime.slice(11,16):"",venue:parts[0]||"Venue to be announced",address:parts.slice(1).join(", "),town,wineries:field("Wineries").split(",").map(x=>x.trim()).filter(Boolean),link:field("Link"),price:field("Tickets"),extra:field("Also"),flyer:field("Flyer"),lat:pin.length===2?pin[0]:null,lng:pin.length===2?pin[1]:null,sample:false}}
+  return {title:it.summary||"Pop-up",date:dt.slice(0,10),start:s.dateTime?dt.slice(11,16):"",end:en.dateTime?en.dateTime.slice(11,16):"",venue:parts[0]||"Venue to be announced",address:parts.slice(1).join(", "),town,wineries:field("Wineries").split(",").map(x=>x.trim()).filter(Boolean),link:field("Link"),price:field("Tickets"),tickets:field("Buy"),extra:field("Also"),flyer:field("Flyer"),lat:pin.length===2?pin[0]:null,lng:pin.length===2?pin[1]:null,sample:false}}
 function loadEvents(){
   if(CONFIG.googleCalendarId&&CONFIG.googleApiKey){
     const u=`https://www.googleapis.com/calendar/v3/calendars/${encodeURIComponent(CONFIG.googleCalendarId)}/events?`+new URLSearchParams({key:CONFIG.googleApiKey,singleEvents:"true",orderBy:"startTime",timeMin:today.toISOString(),maxResults:"250",timeZone:"America/New_York"});
@@ -419,7 +418,7 @@ function renderUp(){
    <div>${i===0?'<span class="flag">Next up</span><br>':e.sample?'<span class="flag sample">Sample</span><br>':""}<h3>${esc(e.title)}</h3>
     <p class="where">${esc(place(e))}, ${esc(hours(e))}</p>${e.price?`<p class="price">Tickets ${esc(e.price)}</p>`:""}<p class="who">Pouring: ${esc(pouring(e))}</p>${e.extra?`<p class="who">${esc(e.extra)}</p>`:""}</div>
    ${e.flyer?`<button class="fly" type="button" data-flyer="${esc(e.flyer)}" data-alt="${esc(e.title)} flyer" aria-label="View the ${esc(e.title)} flyer"><img src="${esc(e.flyer)}" alt="" loading="lazy"><span>View flyer</span></button>`:"<span></span>"}
-   <div class="acts"><a class="btn wine" href="${esc(gcal(e))}" target="_blank" rel="noopener">Add to calendar</a><button class="btn" data-show="${e.id}">See on the map</button></div></li>`}).join("")
+   <div class="acts">${e.tickets?`<a class="btn wine" href="${esc(e.tickets)}" target="_blank" rel="noopener">Buy tickets</a><a class="btn" href="${esc(gcal(e))}" target="_blank" rel="noopener">Add to calendar</a>`:`<a class="btn wine" href="${esc(gcal(e))}" target="_blank" rel="noopener">Add to calendar</a>`}<button class="btn" data-show="${e.id}">See on the map</button></div></li>`}).join("")
    :'<li class="empty">No pop-ups are booked right now. Join the list below and you\'ll hear as soon as one is.</li>';
   $("samplenote").hidden=!n.some(e=>e.sample)}
 
@@ -471,7 +470,7 @@ function renderDet(){
    <h3>${esc(e.title)}</h3><p>${esc(e.venue||"")}</p><p class="addr">${esc(e.address||(e.town?e.town+", NY":""))}</p>
    ${e.price?`<p style="margin-top:10px;font-weight:500;color:var(--wine)">Tickets ${esc(e.price)}</p>`:""}
    <div class="pour"><b>Pouring</b>${esc(pouring(e))}${e.extra?`<p class="addr" style="margin-top:8px">${esc(e.extra)}</p>`:""}</div>
-   <div class="acts"><a class="btn wine" href="${esc(gcal(e))}" target="_blank" rel="noopener">Add to calendar</a><a class="btn" href="${esc(directions(e))}" target="_blank" rel="noopener">Directions</a>${e.link?`<a class="btn" href="${esc(e.link)}" target="_blank" rel="noopener">Event page</a>`:""}</div>
+   <div class="acts">${e.tickets?`<a class="btn wine" href="${esc(e.tickets)}" target="_blank" rel="noopener">Buy tickets</a><a class="btn" href="${esc(gcal(e))}" target="_blank" rel="noopener">Add to calendar</a>`:`<a class="btn wine" href="${esc(gcal(e))}" target="_blank" rel="noopener">Add to calendar</a>`}<a class="btn" href="${esc(directions(e))}" target="_blank" rel="noopener">Directions</a>${e.link?`<a class="btn" href="${esc(e.link)}" target="_blank" rel="noopener">Event page</a>`:""}</div>
    ${e.flyer?`<button class="fly detfly" type="button" data-flyer="${esc(e.flyer)}" data-alt="${esc(e.title)} flyer" aria-label="View the ${esc(e.title)} flyer"><img src="${esc(e.flyer)}" alt=""><span>View flyer</span></button>`:""}`}
 
 function select(id,scroll){sel=EVENTS.find(e=>e.id===id)||null;

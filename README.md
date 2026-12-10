@@ -19,11 +19,12 @@ A static site for GitHub Pages: Events (home), About, Makers, News and Contact. 
   Town: Watkins Glen
   Pin: 42.41806, -76.90056
   Tickets: $15 in advance, $20 at the door
+  Buy: https://link-to-ticket-page
   Also: With a market featuring local makers
   Flyer: https://link-to-the-flyer-image
   Link: https://instagram.com/p/...
   ```
-  Spell winery names exactly as on the Makers page so each winery card shows "Next pouring". `Town` places the map pin (Canandaigua, Naples, Branchport, Penn Yan, Hammondsport, Himrod, Dundee, Geneva, Waterloo, Seneca Falls, Romulus, Ovid, Lodi, Hector, Burdett, Watkins Glen, Union Springs, Aurora, King Ferry, Interlaken, Lansing, Trumansburg, Ithaca, Rochester). `Pin` puts the map marker exactly on the venue: in Google Maps, right-click the spot and click the numbers at the top to copy them. Without `Pin`, the marker goes to the town centre. `Tickets`, `Also`, `Flyer` and `Link` are optional. For `Flyer`, upload the image to the `assets/events` folder on GitHub (Add file → Upload files) and write its path, e.g. `Flyer: assets/events/winter-winederland-2026.jpg`. A portrait JPG around 1100px wide loads fastest.
+  Spell winery names exactly as on the Makers page so each winery card shows "Next pouring". `Town` places the map pin (Canandaigua, Naples, Branchport, Penn Yan, Hammondsport, Himrod, Dundee, Geneva, Waterloo, Seneca Falls, Romulus, Ovid, Lodi, Hector, Burdett, Watkins Glen, Union Springs, Aurora, King Ferry, Interlaken, Lansing, Trumansburg, Ithaca, Rochester). `Pin` puts the map marker exactly on the venue: in Google Maps, right-click the spot and click the numbers at the top to copy them. Without `Pin`, the marker goes to the town centre. `Tickets`, `Buy`, `Also`, `Flyer` and `Link` are optional. `Buy` adds a "Buy tickets" button. For `Flyer`, upload the image to the `assets/events` folder on GitHub (Add file → Upload files) and write its path, e.g. `Flyer: assets/events/winter-winederland-2026.jpg`. A portrait JPG around 1100px wide loads fastest.
 
 Past events drop off automatically.
 

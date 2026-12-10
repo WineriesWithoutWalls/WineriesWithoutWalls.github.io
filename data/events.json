@@ -26,7 +26,8 @@
     "extra": "With a market: Curly Dog Handmade, Ivy Lane Flowers, Tamarack Ridge Farm, Overlook Coffee Co. and Sunset View Creamery.",
     "flyer": "assets/events/winter-winederland-2026.jpg",
     "link": "",
-    "sample": false
+    "sample": false,
+    "tickets": "https://lakewoodvineyards.com/events/"
   },
   {
     "title": "Wineries Without Walls at the Boatyard Grill",
@@ -43,7 +44,8 @@
     "extra": "",
     "flyer": "",
     "link": "",
-    "sample": false
+    "sample": false,
+    "tickets": ""
   },
   {
     "title": "Wineries Without Walls at Silver Thread",
@@ -60,6 +62,7 @@
     "extra": "",
     "flyer": "",
     "link": "",
-    "sample": false
+    "sample": false,
+    "tickets": ""
   }
 ]
