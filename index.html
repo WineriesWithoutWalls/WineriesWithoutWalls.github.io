@@ -193,7 +193,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
   <div class="wrap">
     <div class="ighead">
       <div><h2>On Instagram</h2><p class="lede">Photos from past pop-ups, new dates as they're booked, and the makers behind the glass.</p></div>
-      <a class="btn" href="https://www.instagram.com/winerieswithoutwalls/" target="_blank" rel="noopener"><svg class="igicon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.6" cy="6.4" r="1" fill="currentColor" stroke="none"/></svg>Follow @winerieswithoutwalls</a>
+      <a class="btn" href="https://www.instagram.com/winerieswithoutwalls/" data-track="www-instagram" data-ev="Follow button" target="_blank" rel="noopener"><svg class="igicon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.6" cy="6.4" r="1" fill="currentColor" stroke="none"/></svg>Follow @winerieswithoutwalls</a>
     </div>
     <div id="igfeed"></div>
   </div>
@@ -368,6 +368,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:8px 24px;flex-wrap:w
 {
 /* ---- Settings: fill these in once the group's accounts exist ---- */
 const CONFIG={googleCalendarId:"",googleApiKey:"",contactEndpoint:"",signupEndpoint:"",
+  goatcounterCode:"winerieswithoutwalls", // analytics: the site code from goatcounter.com
   beholdFeedId:""   // Instagram feed: the Feed ID from behold.so for @winerieswithoutwalls
 };
 
@@ -416,8 +417,8 @@ function renderUp(){
    <div class="cal-date"><span class="m">${MON[d.getMonth()].slice(0,3)}</span><span class="d">${d.getDate()}</span><span class="w">${DAY[d.getDay()]}</span></div>
    <div>${i===0?'<span class="flag">Next up</span><br>':e.sample?'<span class="flag sample">Sample</span><br>':""}<h3>${esc(e.title)}</h3>
     <p class="where">${esc(place(e))}, ${esc(hours(e))}</p>${e.price?`<p class="price">Tickets ${esc(e.price)}</p>`:""}<p class="who">Pouring: ${esc(pouring(e))}</p>${e.extra?`<p class="who">${esc(e.extra)}</p>`:""}</div>
-   ${e.flyer?`<button class="fly" type="button" data-flyer="${esc(e.flyer)}" data-alt="${esc(e.title)} flyer" aria-label="View the ${esc(e.title)} flyer"><img src="${esc(e.flyer)}" alt="" loading="lazy"><span>View flyer</span></button>`:"<span></span>"}
-   <div class="acts">${e.tickets?`<a class="btn wine" href="${esc(e.tickets)}" target="_blank" rel="noopener">Buy tickets</a><a class="btn" href="${esc(gcal(e))}" target="_blank" rel="noopener">Add to calendar</a>`:`<a class="btn wine" href="${esc(gcal(e))}" target="_blank" rel="noopener">Add to calendar</a>`}<button class="btn" data-show="${e.id}">See on the map</button></div></li>`}).join("")
+   ${e.flyer?`<button class="fly" type="button" data-flyer="${esc(e.flyer)}" data-track="flyer" data-ev="${esc(e.title)}" data-alt="${esc(e.title)} flyer" aria-label="View the ${esc(e.title)} flyer"><img src="${esc(e.flyer)}" alt="" loading="lazy"><span>View flyer</span></button>`:"<span></span>"}
+   <div class="acts">${e.tickets?`<a class="btn wine" href="${esc(e.tickets)}" data-track="tickets" data-ev="${esc(e.title)}" target="_blank" rel="noopener">Buy tickets</a><a class="btn" href="${esc(gcal(e))}" data-track="calendar" data-ev="${esc(e.title)}" target="_blank" rel="noopener">Add to calendar</a>`:`<a class="btn wine" href="${esc(gcal(e))}" data-track="calendar" data-ev="${esc(e.title)}" target="_blank" rel="noopener">Add to calendar</a>`}<button class="btn" data-show="${e.id}">See on the map</button></div></li>`}).join("")
    :'<li class="empty">No pop-ups are booked right now. Join the list below and you\'ll hear as soon as one is.</li>';
   $("samplenote").hidden=!n.some(e=>e.sample)}
 
@@ -469,8 +470,8 @@ function renderDet(){
    <h3>${esc(e.title)}</h3><p>${esc(e.venue||"")}</p><p class="addr">${esc(e.address||(e.town?e.town+", NY":""))}</p>
    ${e.price?`<p style="margin-top:10px;font-weight:500;color:var(--wine)">Tickets ${esc(e.price)}</p>`:""}
    <div class="pour"><b>Pouring</b>${esc(pouring(e))}${e.extra?`<p class="addr" style="margin-top:8px">${esc(e.extra)}</p>`:""}</div>
-   <div class="acts">${e.tickets?`<a class="btn wine" href="${esc(e.tickets)}" target="_blank" rel="noopener">Buy tickets</a><a class="btn" href="${esc(gcal(e))}" target="_blank" rel="noopener">Add to calendar</a>`:`<a class="btn wine" href="${esc(gcal(e))}" target="_blank" rel="noopener">Add to calendar</a>`}<a class="btn" href="${esc(directions(e))}" target="_blank" rel="noopener">Directions</a>${e.link?`<a class="btn" href="${esc(e.link)}" target="_blank" rel="noopener">Event page</a>`:""}</div>
-   ${e.flyer?`<button class="fly detfly" type="button" data-flyer="${esc(e.flyer)}" data-alt="${esc(e.title)} flyer" aria-label="View the ${esc(e.title)} flyer"><img src="${esc(e.flyer)}" alt=""><span>View flyer</span></button>`:""}`}
+   <div class="acts">${e.tickets?`<a class="btn wine" href="${esc(e.tickets)}" data-track="tickets" data-ev="${esc(e.title)}" target="_blank" rel="noopener">Buy tickets</a><a class="btn" href="${esc(gcal(e))}" data-track="calendar" data-ev="${esc(e.title)}" target="_blank" rel="noopener">Add to calendar</a>`:`<a class="btn wine" href="${esc(gcal(e))}" data-track="calendar" data-ev="${esc(e.title)}" target="_blank" rel="noopener">Add to calendar</a>`}<a class="btn" href="${esc(directions(e))}" data-track="directions" data-ev="${esc(e.title)}" target="_blank" rel="noopener">Directions</a>${e.link?`<a class="btn" href="${esc(e.link)}" data-track="event-page" data-ev="${esc(e.title)}" target="_blank" rel="noopener">Event page</a>`:""}</div>
+   ${e.flyer?`<button class="fly detfly" type="button" data-flyer="${esc(e.flyer)}" data-track="flyer" data-ev="${esc(e.title)}" data-alt="${esc(e.title)} flyer" aria-label="View the ${esc(e.title)} flyer"><img src="${esc(e.flyer)}" alt=""><span>View flyer</span></button>`:""}`}
 
 function select(id,scroll){sel=EVENTS.find(e=>e.id===id)||null;
   if(sel){const d=parse(sel.date);view=new Date(d.getFullYear(),d.getMonth(),1)}
@@ -505,7 +506,7 @@ function renderMakers(ms){
    return `<article class="mk"><div class="mono">${m.logo?`<img src="${esc(m.logo)}" alt="${esc(m.name)} logo" loading="lazy">`:`<span class="ini" aria-hidden="true">${esc(initials(m.name))}</span>`}</div><div class="mkb">
     <h3>${esc(m.name)}</h3>${m.maker?`<p class="by">${esc(m.maker)}</p>`:""}<p>${esc(m.makes)}</p>
     <div class="mkfoot">${nx?`<p class="next">Next pouring: <a href="#events" data-goto="${nx.id}">${esc(nx.title)}, ${MON[parse(nx.date).getMonth()].slice(0,3)} ${parse(nx.date).getDate()}</a></p>`:""}
-    <div class="links">${m.website?`<a href="${esc(m.website)}" target="_blank" rel="noopener">Website</a>`:""}${ig?`<a href="https://www.instagram.com/${esc(ig)}/" target="_blank" rel="noopener">Instagram</a>`:""}${!m.website&&!ig?'<span class="note">Links coming soon</span>':""}</div></div></div></article>`}).join("")}
+    <div class="links">${m.website?`<a href="${esc(m.website)}" data-track="member-website" data-ev="${esc(m.name)}" target="_blank" rel="noopener">Website</a>`:""}${ig?`<a href="https://www.instagram.com/${esc(ig)}/" data-track="member-instagram" data-ev="${esc(m.name)}" target="_blank" rel="noopener">Instagram</a>`:""}${!m.website&&!ig?'<span class="note">Links coming soon</span>':""}</div></div></div></article>`}).join("")}
 function renderNews(ps){
   ps.sort((a,b)=>(b.date||"").localeCompare(a.date||""));
   $("posts").innerHTML=ps.map(p=>{const d=p.date?parse(p.date):null;
@@ -516,12 +517,33 @@ function renderNews(ps){
 (()=>{const box=$("igfeed");
   if(CONFIG.beholdFeedId){const w=document.createElement("behold-widget");w.setAttribute("feed-id",CONFIG.beholdFeedId);box.appendChild(w);
     const s=document.createElement("script");s.type="module";s.src="https://w.behold.so/widget.js";document.head.append(s)}
-  else box.innerHTML='<div class="igempty"><img src="assets/logo-small.webp" alt=""><p><b>See where we\'ve been pouring</b>Event photos, new dates and member news go up on Instagram first.</p><a class="btn wine" href="https://www.instagram.com/winerieswithoutwalls/" target="_blank" rel="noopener">Open Instagram</a></div>'})();
+  else box.innerHTML='<div class="igempty"><img src="assets/logo-small.webp" alt=""><p><b>See where we\'ve been pouring</b>Event photos, new dates and member news go up on Instagram first.</p><a class="btn wine" href="https://www.instagram.com/winerieswithoutwalls/" data-track="www-instagram" data-ev="Feed card" target="_blank" rel="noopener">Open Instagram</a></div>'})();
+
+/* ---- Analytics (GoatCounter: no cookies, no personal data) ----
+   Counts page views, plus clicks on: Buy tickets, Add to calendar, Directions, flyers,
+   event pages, member websites, member Instagram, our Instagram, and any other outside link.
+   Only runs on the live site, so previews and local testing don't skew the numbers. */
+const LIVE=/winerieswithoutwalls/i.test(location.hostname);
+const gcQ=[];
+function track(o){if(!LIVE||!CONFIG.goatcounterCode)return;
+  if(window.goatcounter&&typeof window.goatcounter.count==="function"){try{window.goatcounter.count(o)}catch(_){}}else gcQ.push(o)}
+if(LIVE&&CONFIG.goatcounterCode){window.goatcounter={no_onload:true};
+  const s=document.createElement("script");s.async=true;s.src="https://gc.zgo.at/count.js";
+  s.setAttribute("data-goatcounter",`https://${CONFIG.goatcounterCode}.goatcounter.com/count`);
+  s.onload=()=>gcQ.splice(0).forEach(track);document.head.append(s)}
+const slugify=t=>String(t||"").toLowerCase().replace(/&/g,"and").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+const LABEL={"tickets":"Buy tickets","calendar":"Add to calendar","directions":"Directions","flyer":"Viewed flyer","event-page":"Event page","member-website":"Member website","member-instagram":"Member Instagram","www-instagram":"Our Instagram","signup":"Email signup","outbound":"Outside link"};
+function trackClick(kind,what){track({path:`click/${kind}/${slugify(what)}`,title:`${LABEL[kind]||kind}: ${what}`,event:true})}
+document.addEventListener("click",ev=>{
+  const t=ev.target.closest("[data-track]");if(t){trackClick(t.dataset.track,t.dataset.ev||"");return}
+  const a=ev.target.closest("a[href^='http']");if(a){try{const u=new URL(a.href);if(u.hostname!==location.hostname)trackClick("outbound",u.hostname)}catch(_){}}
+},true);
 
 /* ---- Views ---- */
 const VIEWS=["events","about","makers","news","contact"];
 function show(){const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):"events";
   document.querySelectorAll("[data-view]").forEach(s=>s.hidden=s.dataset.view!==v);
+  track({path:"/"+(v==="events"?"":v),title:v==="events"?"Home: events":v.charAt(0).toUpperCase()+v.slice(1)});
   document.querySelectorAll(".top nav a").forEach(a=>{if(a.dataset.v===v)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
   window.scrollTo(0,0)}
 addEventListener("hashchange",show);show();
@@ -531,7 +553,7 @@ const okEmail=v=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim());
 $("signup").addEventListener("submit",ev=>{ev.preventDefault();const v=$("semail").value,m=$("smsg");
   if(!okEmail(v)){m.textContent="Enter a full email address, like you@example.com.";$("semail").focus();return}
   if(!CONFIG.signupEndpoint){m.textContent="Signup isn't connected yet. It will go to the group's email tool once that's set up.";return}
-  fetch(CONFIG.signupEndpoint,{method:"POST",body:new URLSearchParams({email:v})}).then(()=>{m.textContent="You're on the list. See you at the next pop-up."}).catch(()=>{m.textContent="That didn't go through. Try again in a minute."})});
+  fetch(CONFIG.signupEndpoint,{method:"POST",body:new URLSearchParams({email:v})}).then(()=>{m.textContent="You're on the list. See you at the next pop-up.";trackClick("signup","joined")}).catch(()=>{m.textContent="That didn't go through. Try again in a minute."})});
 $("cform").addEventListener("submit",ev=>{ev.preventDefault();const n=$("cname").value.trim(),e=$("cemail").value,msg=$("cmsg").value.trim(),er=$("cerr");
   if(!n){er.textContent="Add your name.";$("cname").focus();return}
   if(!okEmail(e)){er.textContent="Add a full email address so we can reply.";$("cemail").focus();return}

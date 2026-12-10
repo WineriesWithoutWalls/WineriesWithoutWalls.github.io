@@ -52,3 +52,20 @@ Until then, the section shows a link to the Instagram account.
 ## Member logos
 
 Put each logo in `assets/makers/` and set `logo` in `data/members.json` to its path. Transparent PNG or WebP, around 600px wide, looks best.
+
+## Analytics (GoatCounter)
+
+The site counts page views and these clicks, without cookies or personal data:
+
+| In the dashboard | What it means |
+| --- | --- |
+| `click/tickets/<event>` | Someone clicked **Buy tickets** for that event |
+| `click/calendar/<event>`, `click/directions/<event>`, `click/flyer/<event>` | Planning to attend: saved the date, got directions, opened the flyer |
+| `click/member-website/<winery>`, `click/member-instagram/<winery>` | Visitors we sent to a member |
+| `click/www-instagram/...` | Clicks to the group's Instagram |
+| `click/outbound/<site>` | Any other outside link |
+| `/`, `/about`, `/makers`, `/news`, `/contact` | Page views |
+
+Setup: create a free account at goatcounter.com with the site code `winerieswithoutwalls` (the code is set as `goatcounterCode` in `CONFIG`). Counting only runs on the live site, not on previews.
+
+Tip: tag the links you share so the dashboard shows where people came from, e.g. the Instagram bio link `https://winerieswithoutwalls.github.io/?utm_source=instagram` and flyer QR codes `?utm_source=flyer`.
