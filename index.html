@@ -80,7 +80,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 @media(max-width:760px){.herotop{grid-template-columns:minmax(0,1fr)}.herologo{display:none}}
 .hero h1 em{font-style:italic;color:var(--wine)}
 .up{list-style:none;margin:clamp(30px,4vw,48px) 0 0;padding:0;border-top:1px solid var(--ink)}
-.row{display:grid;grid-template-columns:110px minmax(0,1fr) auto;gap:6px 36px;padding:28px 0;border-bottom:1px solid var(--line);align-items:center}
+.row{display:grid;grid-template-columns:110px minmax(0,1fr) auto auto;gap:6px 36px;padding:28px 0;border-bottom:1px solid var(--line);align-items:center}
 .cal-date{font-family:"Instrument Serif",serif;text-align:left;line-height:1}
 .cal-date .m{display:block;font:500 14px Figtree,sans-serif;color:var(--wine);margin-bottom:4px}
 .cal-date .d{font-size:64px}
@@ -91,9 +91,15 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .row .where{margin:6px 0 0;color:var(--ink)}
 .row .who{margin:2px 0 0;color:var(--soft);font-size:15px;max-width:62ch}
 .row .price{margin:2px 0 4px;font-weight:500;color:var(--wine)}
+.fly{all:unset;box-sizing:border-box;cursor:zoom-in;display:block;width:132px;border-radius:10px;overflow:hidden;background:#fff;border:1px solid var(--line);box-shadow:0 10px 24px -14px rgba(42,26,46,.35);transition:transform .15s}
+.fly:hover{transform:translateY(-2px) rotate(-1deg)}
+.fly:focus-visible{outline:2px solid var(--wine);outline-offset:3px}
+.fly img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;object-position:top}
+.fly span{display:block;text-align:center;font-size:13px;font-weight:500;color:var(--wine);padding:6px 0}
 .row .acts{display:flex;flex-direction:column;gap:8px;align-items:stretch;min-width:170px}
 .empty{padding:28px 0;color:var(--soft)}
 @media(max-width:760px){.row{grid-template-columns:72px minmax(0,1fr);gap:4px 20px;align-items:start}.cal-date .d{font-size:48px}
+ .row .fly{grid-column:2;width:100%;max-width:300px;margin-top:12px}.row .fly img{aspect-ratio:auto;max-height:none}
  .row .acts{grid-column:1/-1;flex-direction:row;flex-wrap:wrap;margin-top:14px;min-width:0}.row .acts .btn{flex:1 1 140px}}
 </style>
 <div class="hero">
@@ -170,6 +176,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .det .pour{margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
 .det .pour b{display:block;font-size:13px;font-weight:500;color:var(--faint);margin-bottom:4px}
 .det .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.detfly{width:100%;margin-top:20px}.detfly img{aspect-ratio:auto}
 </style>
 <div class="sec calsec" id="calendar">
   <div class="wrap">
@@ -322,6 +329,16 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 footer{border-top:1px solid var(--line);padding:28px 0;font-size:14px;color:var(--faint)}
 footer .wrap{display:flex;justify-content:space-between;gap:8px 24px;flex-wrap:wrap}
 </style>
+<style>
+.lb{border:0;padding:0;background:transparent;max-width:min(92vw,760px);max-height:94vh;overflow:visible}
+.lb::backdrop{background:rgba(30,18,34,.72);backdrop-filter:blur(3px)}
+.lb img{display:block;max-width:100%;max-height:84vh;width:auto;height:auto;border-radius:10px;box-shadow:0 30px 60px rgba(0,0,0,.4);background:#fff}
+.lb .bar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:12px}
+.lb a,.lb button{font:500 15px Figtree,sans-serif;color:#fff}
+.lb button{min-height:44px;padding:0 20px;border-radius:999px;border:1px solid rgba(255,255,255,.7);background:transparent;cursor:pointer}
+.lb a{text-underline-offset:3px}
+</style>
+<dialog class="lb" id="lb" aria-label="Event flyer"><img id="lbimg" alt=""><div class="bar"><a id="lbopen" href="#" target="_blank" rel="noopener">Open full size</a><button type="button" id="lbclose">Close</button></div></dialog>
 <footer><div class="wrap"><span>Wineries Without Walls, Finger Lakes, New York</span><span>Enjoy responsibly. Tasting is for guests 21 and over.</span></div></footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
@@ -375,7 +392,8 @@ function renderUp(){
    <div class="cal-date"><span class="m">${MON[d.getMonth()].slice(0,3)}</span><span class="d">${d.getDate()}</span><span class="w">${DAY[d.getDay()]}</span></div>
    <div>${i===0?'<span class="flag">Next up</span><br>':e.sample?'<span class="flag sample">Sample</span><br>':""}<h3>${esc(e.title)}</h3>
     <p class="where">${esc(place(e))}, ${esc(hours(e))}</p>${e.price?`<p class="price">Tickets ${esc(e.price)}</p>`:""}<p class="who">Pouring: ${esc(pouring(e))}</p>${e.extra?`<p class="who">${esc(e.extra)}</p>`:""}</div>
-   <div class="acts"><a class="btn wine" href="${esc(gcal(e))}" target="_blank" rel="noopener">Add to calendar</a><button class="btn" data-show="${e.id}">See on the map</button>${e.flyer?`<a class="txt" href="${esc(e.flyer)}" target="_blank" rel="noopener" style="text-align:center">View the flyer</a>`:""}</div></li>`}).join("")
+   ${e.flyer?`<button class="fly" type="button" data-flyer="${esc(e.flyer)}" data-alt="${esc(e.title)} flyer" aria-label="View the ${esc(e.title)} flyer"><img src="${esc(e.flyer)}" alt="" loading="lazy"><span>View flyer</span></button>`:"<span></span>"}
+   <div class="acts"><a class="btn wine" href="${esc(gcal(e))}" target="_blank" rel="noopener">Add to calendar</a><button class="btn" data-show="${e.id}">See on the map</button></div></li>`}).join("")
    :'<li class="empty">No pop-ups are booked right now. Join the list below and you\'ll hear as soon as one is.</li>';
   $("samplenote").hidden=!n.some(e=>e.sample)}
 
@@ -427,14 +445,21 @@ function renderDet(){
    <h3>${esc(e.title)}</h3><p>${esc(e.venue||"")}</p><p class="addr">${esc(e.address||(e.town?e.town+", NY":""))}</p>
    ${e.price?`<p style="margin-top:10px;font-weight:500;color:var(--wine)">Tickets ${esc(e.price)}</p>`:""}
    <div class="pour"><b>Pouring</b>${esc(pouring(e))}${e.extra?`<p class="addr" style="margin-top:8px">${esc(e.extra)}</p>`:""}</div>
-   <div class="acts"><a class="btn wine" href="${esc(gcal(e))}" target="_blank" rel="noopener">Add to calendar</a><a class="btn" href="${esc(directions(e))}" target="_blank" rel="noopener">Directions</a>${e.link?`<a class="btn" href="${esc(e.link)}" target="_blank" rel="noopener">Event page</a>`:""}${e.flyer?`<a class="btn" href="${esc(e.flyer)}" target="_blank" rel="noopener">Flyer</a>`:""}</div>`}
+   <div class="acts"><a class="btn wine" href="${esc(gcal(e))}" target="_blank" rel="noopener">Add to calendar</a><a class="btn" href="${esc(directions(e))}" target="_blank" rel="noopener">Directions</a>${e.link?`<a class="btn" href="${esc(e.link)}" target="_blank" rel="noopener">Event page</a>`:""}</div>
+   ${e.flyer?`<button class="fly detfly" type="button" data-flyer="${esc(e.flyer)}" data-alt="${esc(e.title)} flyer" aria-label="View the ${esc(e.title)} flyer"><img src="${esc(e.flyer)}" alt=""><span>View flyer</span></button>`:""}`}
 
 function select(id,scroll){sel=EVENTS.find(e=>e.id===id)||null;
   if(sel){const d=parse(sel.date);view=new Date(d.getFullYear(),d.getMonth(),1)}
   renderCal();renderMap();renderDet();
   if(scroll)$("calendar").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"})}
 
+const lb=$("lb");
+function openFlyer(src,alt){$("lbimg").src=src;$("lbimg").alt=alt||"Event flyer";$("lbopen").href=src;
+  if(lb.showModal)lb.showModal();else window.location.href=src}
+$("lbclose").addEventListener("click",()=>lb.close());
+lb.addEventListener("click",ev=>{if(ev.target===lb)lb.close()});
 document.addEventListener("click",ev=>{
+  const f=ev.target.closest("[data-flyer]");if(f){openFlyer(f.dataset.flyer,f.dataset.alt);return}
   const s=ev.target.closest("[data-show]");if(s){select(+s.dataset.show,true);return}
   const b=ev.target.closest("[data-id]");if(b){select(+b.dataset.id);return}
   const c=ev.target.closest("[data-day]");if(c)select(+c.dataset.day);
