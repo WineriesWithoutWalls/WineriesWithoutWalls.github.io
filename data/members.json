@@ -118,5 +118,13 @@
     "logo": "assets/makers/vagabond-wines.webp",
     "website": "https://vagabondwinecellars.com/",
     "instagram": "vagabondwinesflx"
+  },
+  {
+    "name": "Yellow Moon Wines",
+    "maker": "Rhett Seeley",
+    "makes": "Single-vineyard Finger Lakes Cabernet Franc, exploring how each site shapes the same variety.",
+    "logo": "assets/makers/yellow-moon-wines.webp",
+    "website": "https://yellowmoonwines.com/",
+    "instagram": "yellowmoonwines"
   }
 ]
