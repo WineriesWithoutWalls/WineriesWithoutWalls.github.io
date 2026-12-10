@@ -1,1 +1,35 @@
-# WineriesWithoutWalls.github.io
+# Wineries Without Walls website
+
+A static site for GitHub Pages: Events (home), About, Makers, News and Contact. No build step and no monthly cost.
+
+## Events from a shared Google Calendar
+
+1. Create one Google Calendar for the group, make it public, and share edit access with each member.
+2. In `index.html`, fill in `googleCalendarId` and `googleApiKey` in the `CONFIG` block. Restrict the API key to the site's domain.
+3. Until that's set, the site reads `data/events.json` instead.
+
+### How to enter an event (the standard every member follows)
+
+- **Title:** the event name people will see, e.g. "Winter Warm-Up".
+- **Start/end time:** real times; use "All day" only if times aren't set yet.
+- **Location:** venue name first, then the street address: `Lakewood Vineyards, 4024 State Route 14, Watkins Glen, NY 14891`
+- **Description**, one item per line:
+  ```
+  Wineries: Chaos Cellars, Little Clover Wine Company, Vagabond Wines
+  Town: Watkins Glen
+  Link: https://instagram.com/p/...
+  ```
+  Spell winery names exactly as on the Makers page so each winery card shows "Next pouring". `Town` places the map pin (Canandaigua, Naples, Branchport, Penn Yan, Hammondsport, Himrod, Dundee, Geneva, Waterloo, Seneca Falls, Romulus, Ovid, Lodi, Hector, Burdett, Watkins Glen, Union Springs, Aurora, King Ferry, Interlaken, Lansing, Trumansburg, Ithaca, Rochester). `Link` is optional.
+
+Past events drop off automatically.
+
+## Members and news
+
+Edit `data/members.json` (add `logo` as an image path, `website`, and `instagram` handle) and `data/news.json` (a member brand's name goes in `by`).
+
+## Go live with your own domain
+
+1. Create the group's GitHub account and a repository; upload these files.
+2. Settings → Pages → deploy from the `main` branch, root folder.
+3. Settings → Pages → Custom domain: enter the domain and add the DNS records GitHub shows at your registrar. Turn on **Enforce HTTPS**.
+4. Connect the Contact form and email signup by pasting a form service URL (e.g. Formspree) and the email tool's signup URL into `CONFIG`.
