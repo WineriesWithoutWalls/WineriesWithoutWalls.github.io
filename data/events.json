@@ -1,10 +1,145 @@
 [
-  {"title": "Wineries Without Walls at Lakewood", "date": "2026-12-12", "start": "", "end": "", "venue": "Lakewood Vineyards", "address": "4024 State Route 14, Watkins Glen, NY 14891", "town": "Watkins Glen", "wineries": [], "link": "", "sample": false},
-  {"title": "Holiday Bottle Shop Pop-Up", "date": "2026-12-19", "start": "13:00", "end": "17:00", "venue": "Host venue TBA", "address": "", "town": "Geneva", "wineries": ["Chaos Cellars", "Little Clover Wine Company", "Vagabond Wines"], "link": "", "sample": true},
-  {"title": "New Year's Bubbles Tasting", "date": "2026-12-30", "start": "17:00", "end": "20:00", "venue": "Host venue TBA", "address": "", "town": "Ithaca", "wineries": ["Little Clover Wine Company", "Entelecheia Wine Cellars"], "link": "", "sample": true},
-  {"title": "Winter Warm-Up", "date": "2027-01-16", "start": "16:00", "end": "20:00", "venue": "Host venue TBA", "address": "", "town": "Watkins Glen", "wineries": ["Barry Family Cellars", "Nine-Four Wines", "John Albert Wine"], "link": "", "sample": true},
-  {"title": "Second Anniversary Pop-Up", "date": "2027-02-13", "start": "17:00", "end": "21:00", "venue": "Host venue TBA", "address": "", "town": "Trumansburg", "wineries": ["Barry Family Cellars", "Chaos Cellars", "Echelon Wine Farm", "Entelecheia Wine Cellars", "John Albert Wine", "Little Clover Wine Company", "Nine-Four Wines", "Vagabond Wines"], "link": "", "sample": true},
-  {"title": "Hybrids & Oddballs Night", "date": "2027-02-27", "start": "16:00", "end": "20:00", "venue": "Host venue TBA", "address": "", "town": "Penn Yan", "wineries": ["Chaos Cellars", "Sylvan Farm & Cidery"], "link": "", "sample": true},
-  {"title": "Rochester Takeover", "date": "2027-03-13", "start": "14:00", "end": "18:00", "venue": "Host venue TBA", "address": "", "town": "Rochester", "wineries": ["Nine-Four Wines", "Vagabond Wines", "Onyare"], "link": "", "sample": true},
-  {"title": "Spring Lakeside Pop-Up", "date": "2027-04-10", "start": "13:00", "end": "17:00", "venue": "Host venue TBA", "address": "", "town": "Hector", "wineries": ["Echelon Wine Farm", "Prism Cellars", "Behemoth Farm Wine"], "link": "", "sample": true}
+  {
+    "title": "Wineries Without Walls at Lakewood",
+    "date": "2026-12-12",
+    "start": "",
+    "end": "",
+    "venue": "Lakewood Vineyards",
+    "address": "4024 State Route 14, Watkins Glen, NY 14891",
+    "town": "Watkins Glen",
+    "wineries": [],
+    "link": "",
+    "sample": false,
+    "lat": 42.41806,
+    "lng": -76.90056
+  },
+  {
+    "title": "Holiday Bottle Shop Pop-Up",
+    "date": "2026-12-19",
+    "start": "13:00",
+    "end": "17:00",
+    "venue": "Host venue TBA",
+    "address": "",
+    "town": "Geneva",
+    "wineries": [
+      "Chaos Cellars",
+      "Little Clover Wine Company",
+      "Vagabond Wines"
+    ],
+    "link": "",
+    "sample": true,
+    "lat": null,
+    "lng": null
+  },
+  {
+    "title": "New Year's Bubbles Tasting",
+    "date": "2026-12-30",
+    "start": "17:00",
+    "end": "20:00",
+    "venue": "Host venue TBA",
+    "address": "",
+    "town": "Ithaca",
+    "wineries": [
+      "Little Clover Wine Company",
+      "Entelecheia Wine Cellars"
+    ],
+    "link": "",
+    "sample": true,
+    "lat": null,
+    "lng": null
+  },
+  {
+    "title": "Winter Warm-Up",
+    "date": "2027-01-16",
+    "start": "16:00",
+    "end": "20:00",
+    "venue": "Host venue TBA",
+    "address": "",
+    "town": "Watkins Glen",
+    "wineries": [
+      "Barry Family Cellars",
+      "Nine-Four Wines",
+      "John Albert Wine"
+    ],
+    "link": "",
+    "sample": true,
+    "lat": null,
+    "lng": null
+  },
+  {
+    "title": "Second Anniversary Pop-Up",
+    "date": "2027-02-13",
+    "start": "17:00",
+    "end": "21:00",
+    "venue": "Host venue TBA",
+    "address": "",
+    "town": "Trumansburg",
+    "wineries": [
+      "Barry Family Cellars",
+      "Chaos Cellars",
+      "Echelon Wine Farm",
+      "Entelecheia Wine Cellars",
+      "John Albert Wine",
+      "Little Clover Wine Company",
+      "Nine-Four Wines",
+      "Vagabond Wines"
+    ],
+    "link": "",
+    "sample": true,
+    "lat": null,
+    "lng": null
+  },
+  {
+    "title": "Hybrids & Oddballs Night",
+    "date": "2027-02-27",
+    "start": "16:00",
+    "end": "20:00",
+    "venue": "Host venue TBA",
+    "address": "",
+    "town": "Penn Yan",
+    "wineries": [
+      "Chaos Cellars",
+      "Sylvan Farm & Cidery"
+    ],
+    "link": "",
+    "sample": true,
+    "lat": null,
+    "lng": null
+  },
+  {
+    "title": "Rochester Takeover",
+    "date": "2027-03-13",
+    "start": "14:00",
+    "end": "18:00",
+    "venue": "Host venue TBA",
+    "address": "",
+    "town": "Rochester",
+    "wineries": [
+      "Nine-Four Wines",
+      "Vagabond Wines",
+      "Onyare"
+    ],
+    "link": "",
+    "sample": true,
+    "lat": null,
+    "lng": null
+  },
+  {
+    "title": "Spring Lakeside Pop-Up",
+    "date": "2027-04-10",
+    "start": "13:00",
+    "end": "17:00",
+    "venue": "Host venue TBA",
+    "address": "",
+    "town": "Hector",
+    "wineries": [
+      "Echelon Wine Farm",
+      "Prism Cellars",
+      "Behemoth Farm Wine"
+    ],
+    "link": "",
+    "sample": true,
+    "lat": null,
+    "lng": null
+  }
 ]

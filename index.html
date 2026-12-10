@@ -5,25 +5,32 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light only">
 <title>Wineries Without Walls</title>
-<meta name="claude:search" content="Prototype website for Wineries Without Walls, a group of small Finger Lakes wineries that pour together at pop-up events. The home page lists the next three pop-ups, then a month calendar of every event with a detail panel and a fine-line map of the lakes. Other pages cover the group's story, member wineries, news and a contact form. Light, elegant design with a refined serif and deep raspberry accents.">
+<meta name="claude:search" content="Prototype website for Wineries Without Walls, a group of small Finger Lakes wineries that pour together at pop-up events. The home page lists the next three pop-ups, then a month calendar of every event with a detail panel and a softly tinted street map with a pin at each venue. Other pages cover the group's story, member wineries, news and a contact form. Warm off-white background with faded fuchsia, orange, teal and gold washes, a refined serif and deep raspberry accents.">
 <meta name="description" content="Small Finger Lakes wineries without tasting rooms, pouring together at pop-ups. Find the next one.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 /* VOICE: an invitation card for a moving tasting room; quiet, warm, unhurried.
    IDEA: the wine list and the date book: each pop-up is an entry, the calendar is the diary.
-   PICTURE: a fine-line drawing of the lakes in the event panel, one raspberry pin for the chosen date.
-   COLOUR and TYPE: white paper, aubergine ink, raspberry accent, lake teal for water only; Instrument Serif + Figtree.
+   PICTURE: a softly tinted real map in the event panel, a raspberry pin at each venue.
+   COLOUR and TYPE: warm off-white with faded brand washes (fuchsia, orange, teal, gold), aubergine ink, raspberry accent; Instrument Serif + Figtree.
    LAYOUT: next three pop-ups as a vertical list, then a full month calendar with a detail panel beside it. */
-:root{color-scheme:light;--bg:#ffffff;--ink:#2a1a2e;--soft:#6b5a6e;--faint:#9a8d9c;--line:#ece4e8;--wash:#faf6f8;
+:root{color-scheme:light;--bg:#faf7f4;--ink:#2a1a2e;--soft:#6b5a6e;--faint:#9a8d9c;--line:#ece4e8;--wash:#faf6f8;
 --wine:#9e1848;--wine-2:#c23a6b;--water:#dcebec;--shore:#9cc1c4;--gold:#e9a23b}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:80px}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Figtree,system-ui,sans-serif;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+body{margin:0;background:transparent;color:var(--ink);font:17px/1.65 Figtree,system-ui,sans-serif;overflow-x:hidden;-webkit-font-smoothing:antialiased}
 h1,h2,h3{font-family:"Instrument Serif",Georgia,serif;font-weight:400;line-height:1.05;text-wrap:balance;margin:0;letter-spacing:-.005em}
 h2{font-size:clamp(34px,4.2vw,48px)}
 a{color:inherit}
+html{background:var(--bg)}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:
+ radial-gradient(70vmax 55vmax at -10% -10%,rgba(200,23,93,.13),transparent 62%),
+ radial-gradient(60vmax 50vmax at 110% 5%,rgba(242,120,40,.11),transparent 60%),
+ radial-gradient(65vmax 55vmax at 105% 105%,rgba(0,131,143,.10),transparent 62%),
+ radial-gradient(55vmax 45vmax at -5% 100%,rgba(255,190,50,.12),transparent 60%),var(--bg)}
 a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--wine);outline-offset:3px}
 .wrap{max-width:1120px;margin:0 auto;padding:0 max(5vw,20px)}
 .sec{padding:clamp(48px,7vw,96px) 0}
@@ -40,7 +47,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 <body>
 
 <style>
-.top{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top{position:sticky;top:0;z-index:1000;background:rgba(250,247,244,.82);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 .top .wrap{display:flex;align-items:center;justify-content:space-between;gap:8px 24px;padding-top:14px;padding-bottom:14px;flex-wrap:wrap}
 .brand{display:flex;align-items:center;gap:12px;text-decoration:none;font:400 24px/1 "Instrument Serif",serif}
 .brand svg{flex:none}
@@ -94,22 +101,22 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 </div>
 
 <style>
-.calsec{background:var(--wash);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.calsec{background:rgba(255,255,255,.45);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .calhead{display:flex;align-items:end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:24px}
 .mnav{display:flex;align-items:center;gap:8px}
 .mnav h3{font-size:28px;min-width:8.5em;text-align:center}
 .ib{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;display:grid;place-items:center;font-size:18px}
 .ib:hover{border-color:var(--ink)}
 .calgrid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:clamp(20px,3vw,36px);align-items:start}
-.month{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.month{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 1px 2px rgba(42,26,46,.04),0 12px 32px -18px rgba(42,26,46,.18)}
 .g7{display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}
-.wd{font-size:13px;color:var(--faint);padding:12px 10px 8px;border-bottom:1px solid var(--line)}
+.wd{background:#fff;font-size:13px;color:var(--faint);padding:12px 10px 8px;border-bottom:1px solid var(--line)}
 .cell{min-height:104px;padding:8px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:4px}
 .cell:nth-child(7n){border-right:0}
 .cell .n{font-size:14px;color:var(--soft);width:26px;height:26px;display:grid;place-items:center;border-radius:50%}
-.cell.out{background:#fcfafb}.cell.out .n{color:#d4cad0}
+.cell.out{background:#fbf8f6}.cell.out .n{color:#d4cad0}
 .cell.today .n{background:var(--ink);color:#fff}
-.ev{all:unset;box-sizing:border-box;cursor:pointer;font-size:13px;line-height:1.3;padding:5px 7px;border-radius:6px;background:#f6e8ee;color:var(--wine);border-left:2px solid var(--wine);overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;white-space:normal}
+.ev{all:unset;box-sizing:border-box;cursor:pointer;font-size:13px;line-height:1.3;padding:5px 7px;border-radius:6px;background:#f6e8ee;color:var(--wine);border-left:2px solid var(--wine);overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;white-space:normal;max-height:calc(2.6em + 10px)}
 .ev:hover{background:#efd6e1}
 .ev.on{background:var(--wine);color:#fff}
 .ev:focus-visible{outline:2px solid var(--ink);outline-offset:1px}
@@ -129,14 +136,20 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
  .mlist .md{font:400 28px/1 "Instrument Serif",serif;color:var(--wine);text-align:center}
  .mlist b{display:block;font-weight:500}.mlist span span{font-size:14px;color:var(--soft)}
  .mlist .none{padding:14px;color:var(--soft);font-size:15px}}
-.panel{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;position:sticky;top:96px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;position:sticky;top:96px;box-shadow:0 1px 2px rgba(42,26,46,.04),0 12px 32px -18px rgba(42,26,46,.18)}
 @media(max-width:900px){.panel{position:static}}
-.mapbox{background:#f4f8f8;border-bottom:1px solid var(--line);aspect-ratio:16/11;position:relative}
-.mapbox svg{position:absolute;inset:0;width:100%;height:100%}
-.pin{cursor:pointer}
-.pin:focus{outline:none}.pin:focus-visible .pc{stroke:var(--ink);stroke-width:2}
-.pulse{transform-box:fill-box;transform-origin:center;animation:pulse 2.6s ease-out infinite}
-@keyframes pulse{0%{opacity:.7;transform:scale(.8)}100%{opacity:0;transform:scale(2.6)}}
+.mapbox{position:relative;border-bottom:1px solid var(--line);aspect-ratio:4/3;background:#eef0ec}
+#map{position:absolute;inset:0;font:inherit;background:#eef0ec}
+#map .leaflet-tile-pane{filter:saturate(.3) sepia(.12) brightness(1.05) contrast(.9)}
+#map .leaflet-control-attribution{font-size:10px;background:rgba(255,255,255,.75)}
+#map .leaflet-bar a{color:var(--ink)}
+.allbtn{position:absolute;z-index:500;top:10px;right:10px;min-height:36px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:#fff;font:500 14px Figtree,sans-serif;color:var(--ink);cursor:pointer;box-shadow:0 2px 8px rgba(42,26,46,.12)}
+.allbtn:hover{border-color:var(--ink)}
+.mapnote{position:absolute;z-index:500;left:10px;bottom:22px;right:10px;font-size:13px;color:var(--soft);background:rgba(255,255,255,.85);border-radius:8px;padding:6px 10px}
+.pinwrap{background:none;border:0}
+.pinwrap .p{display:block;width:16px;height:16px;border-radius:50%;background:#fff;border:3px solid var(--wine);box-shadow:0 2px 6px rgba(42,26,46,.35);margin:4px}
+.pinwrap.on .p{width:22px;height:22px;margin:1px;background:var(--wine);border-color:#fff;box-shadow:0 0 0 6px rgba(158,24,72,.18),0 3px 10px rgba(42,26,46,.4)}
+.leaflet-tooltip.tip{font:500 13px Figtree,sans-serif;color:var(--ink);border:1px solid var(--line);border-radius:8px;box-shadow:0 4px 14px rgba(42,26,46,.15);padding:4px 9px}
 .det{padding:22px 24px 24px}
 .det .when{font-size:14px;color:var(--wine);font-weight:500;margin:0}
 .det h3{font-size:32px;margin:6px 0 8px}
@@ -154,7 +167,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
     <div class="calgrid">
       <div class="month"><div class="g7" id="grid"></div><ul class="mlist" id="mlist"></ul></div>
       <aside class="panel" aria-live="polite">
-        <div class="mapbox" role="group" aria-label="Map of the Finger Lakes showing the selected event"><svg viewBox="0 0 400 275" id="map"></svg></div>
+        <div class="mapbox"><div id="map" role="region" aria-label="Map of upcoming pop-up locations"></div><button class="allbtn" id="allbtn" type="button">Show all events</button><p class="mapnote" id="mapnote" hidden></p></div>
         <div class="det" id="det"><p class="addr">Choose an event on the calendar.</p></div>
       </aside>
     </div>
@@ -299,18 +312,14 @@ footer .wrap{display:flex;justify-content:space-between;gap:8px 24px;flex-wrap:w
 </style>
 <footer><div class="wrap"><span>Wineries Without Walls, Finger Lakes, New York</span><span>Enjoy responsibly. Tasting is for guests 21 and over.</span></div></footer>
 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script>
 {
 /* ---- Settings: fill these in once the group's accounts exist ---- */
 const CONFIG={googleCalendarId:"",googleApiKey:"",contactEndpoint:"",signupEndpoint:""};
 
-/* Map positions (viewBox 400 x 275, north up, lakes drawn left to right) */
-const TOWNS={"Rochester":[30,22],"Canandaigua":[70,40],"Naples":[86,150],"Branchport":[132,96],"Penn Yan":[150,74],"Hammondsport":[146,214],"Himrod":[205,142],"Dundee":[200,172],"Geneva":[218,24],"Waterloo":[246,20],"Seneca Falls":[272,16],"Romulus":[250,82],"Ovid":[252,124],"Lodi":[248,160],"Hector":[246,200],"Burdett":[242,226],"Watkins Glen":[226,252],"Union Springs":[312,48],"Aurora":[316,80],"King Ferry":[328,118],"Interlaken":[284,148],"Lansing":[330,212],"Trumansburg":[292,224],"Ithaca":[318,258]};
-const LAKES=[
- {name:"Canandaigua",pts:[[66,34,3],[70,70,5],[76,104,5],[82,136,3]]},
- {name:"Keuka",pts:[[134,80,2.5],[142,108,4],[150,132,4],[152,170,4],[150,208,2.5]],arm:[[170,84,2.5],[160,110,4],[150,132,4]]},
- {name:"Seneca",pts:[[214,22,4],[220,70,8],[226,130,9],[230,190,8],[228,244,4]]},
- {name:"Cayuga",pts:[[288,12,3],[292,70,6],[298,140,7],[304,200,6],[310,252,3]]}];
+/* Town centres, used when an event has no exact pin. Add more as needed: "Town": [lat, lng] */
+const TOWNS={"Rochester":[43.1566,-77.6088],"Pittsford":[43.0906,-77.5150],"Fairport":[43.0987,-77.4419],"Victor":[42.9826,-77.4089],"Canandaigua":[42.8875,-77.2817],"Naples":[42.6151,-77.4025],"Branchport":[42.5978,-77.1517],"Penn Yan":[42.6609,-77.0539],"Hammondsport":[42.4076,-77.2244],"Himrod":[42.5884,-76.9547],"Dundee":[42.5231,-76.9769],"Geneva":[42.8689,-76.9777],"Waterloo":[42.9048,-76.8627],"Seneca Falls":[42.9106,-76.7966],"Romulus":[42.7520,-76.8366],"Ovid":[42.6762,-76.8233],"Lodi":[42.6142,-76.8222],"Valois":[42.5531,-76.8644],"Hector":[42.4995,-76.8758],"Burdett":[42.4187,-76.8441],"Watkins Glen":[42.3806,-76.8733],"Corning":[42.1429,-77.0547],"Union Springs":[42.8398,-76.6935],"Aurora":[42.7537,-76.7027],"King Ferry":[42.6690,-76.6188],"Interlaken":[42.6162,-76.7244],"Lansing":[42.4904,-76.4799],"Trumansburg":[42.5423,-76.6660],"Ithaca":[42.4440,-76.5019],"Auburn":[42.9317,-76.5661],"Skaneateles":[42.9470,-76.4291],"Syracuse":[43.0481,-76.1474]};
 const MON=["January","February","March","April","May","June","July","August","September","October","November","December"];
 const DAY=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
 const $=id=>document.getElementById(id);
@@ -326,7 +335,7 @@ const gcal=e=>{const d=e.date.replace(/-/g,"");let dates;
   if(e.start){dates=`${d}T${e.start.replace(":","")}00/${d}T${(e.end||e.start).replace(":","")}00`}
   else{const n=parse(e.date);n.setDate(n.getDate()+1);dates=`${d}/${key(n).replace(/-/g,"")}`}
   return "https://calendar.google.com/calendar/render?"+new URLSearchParams({action:"TEMPLATE",text:e.title+" (Wineries Without Walls)",dates,ctz:"America/New_York",location:[e.venue,e.address||(e.town?e.town+", NY":"")].filter(Boolean).join(", "),details:"Pouring: "+pouring(e)})};
-const directions=e=>"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent([/TBA/.test(e.venue||"")?"":e.venue,e.address,e.address?"":e.town,e.address?"":"NY"].filter(Boolean).join(" "));
+const directions=e=>"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(e.address&&!/TBA/.test(e.venue||"")?[e.venue,e.address].join(", "):typeof e.lat==="number"?e.lat+","+e.lng:[/TBA/.test(e.venue||"")?"":e.venue,e.address,e.address?"":e.town,e.address?"":"NY"].filter(Boolean).join(" "));
 
 /* ---- Data: Google Calendar when configured, otherwise data/events.json ---- */
 const today=new Date();today.setHours(0,0,0,0);
@@ -337,7 +346,8 @@ function fromGoogle(it){
   const field=k=>{const m=desc.match(new RegExp("^\\s*"+k+"\\s*:\\s*(.+)$","im"));return m?m[1].trim():""};
   const loc=String(it.location||""),parts=loc.split(",").map(x=>x.trim()).filter(Boolean);
   const town=field("Town")||Object.keys(TOWNS).find(t=>loc.toLowerCase().includes(t.toLowerCase()))||"";
-  return {title:it.summary||"Pop-up",date:dt.slice(0,10),start:s.dateTime?dt.slice(11,16):"",end:en.dateTime?en.dateTime.slice(11,16):"",venue:parts[0]||"Venue to be announced",address:parts.slice(1).join(", "),town,wineries:field("Wineries").split(",").map(x=>x.trim()).filter(Boolean),link:field("Link"),sample:false}}
+  const pin=(field("Pin").match(/-?\d+(\.\d+)?/g)||[]).map(Number);
+  return {title:it.summary||"Pop-up",date:dt.slice(0,10),start:s.dateTime?dt.slice(11,16):"",end:en.dateTime?en.dateTime.slice(11,16):"",venue:parts[0]||"Venue to be announced",address:parts.slice(1).join(", "),town,wineries:field("Wineries").split(",").map(x=>x.trim()).filter(Boolean),link:field("Link"),lat:pin.length===2?pin[0]:null,lng:pin.length===2?pin[1]:null,sample:false}}
 function loadEvents(){
   if(CONFIG.googleCalendarId&&CONFIG.googleApiKey){
     const u=`https://www.googleapis.com/calendar/v3/calendars/${encodeURIComponent(CONFIG.googleCalendarId)}/events?`+new URLSearchParams({key:CONFIG.googleApiKey,singleEvents:"true",orderBy:"startTime",timeMin:today.toISOString(),maxResults:"250",timeZone:"America/New_York"});
@@ -372,23 +382,27 @@ function renderCal(){
    :`<li class="none">No pop-ups in ${MON[m]} yet.</li>`}
 
 /* ---- Map ---- */
-function lakePath(pts){const L=[],R=[];
-  pts.forEach((p,i)=>{const a=pts[Math.max(0,i-1)],b=pts[Math.min(pts.length-1,i+1)];const dx=b[0]-a[0],dy=b[1]-a[1],len=Math.hypot(dx,dy)||1;const nx=-dy/len,ny=dx/len;
-   L.push([p[0]+nx*p[2],p[1]+ny*p[2]]);R.unshift([p[0]-nx*p[2],p[1]-ny*p[2]])});
-  const all=[...L,...R];let d=`M${all[0][0].toFixed(1)},${all[0][1].toFixed(1)}`;
-  for(let i=1;i<all.length;i++){const p=all[i-1],q=all[i];d+=` Q${p[0].toFixed(1)},${p[1].toFixed(1)} ${((p[0]+q[0])/2).toFixed(1)},${((p[1]+q[1])/2).toFixed(1)}`}
-  return d+" Z"}
-const LAKE_SVG=LAKES.map(l=>`<path d="${lakePath(l.pts)}" fill="#dcebec" stroke="#9cc1c4" stroke-width=".8" stroke-linejoin="round"/>${l.arm?`<path d="${lakePath(l.arm)}" fill="#dcebec" stroke="#9cc1c4" stroke-width=".8"/>`:""}`).join("")+
-  `<g font-family="Instrument Serif,serif" font-style="italic" font-size="12" fill="#7fa3a6"><text x="54" y="96" transform="rotate(-84 54 96)">Canandaigua</text><text x="124" y="190" transform="rotate(-86 124 190)">Keuka</text><text x="208" y="214" transform="rotate(-87 208 214)">Seneca</text><text x="322" y="176" transform="rotate(-86 322 176)">Cayuga</text></g>`;
+const spot=e=>(typeof e.lat==="number"&&typeof e.lng==="number")?[e.lat,e.lng]:(TOWNS[e.town]||null);
+let MAP=null,LAYER=null;
+function initMap(){
+  if(!window.L){$("mapnote").hidden=false;$("mapnote").textContent="The map couldn't load. Use Directions for the location.";return}
+  MAP=L.map("map",{scrollWheelZoom:false,zoomSnap:.5}).setView([42.75,-77.05],8);
+  L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:18,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'}).addTo(MAP);
+  LAYER=L.layerGroup().addTo(MAP)}
+function fitAll(){if(!MAP)return;const pts=EVENTS.map(spot).filter(Boolean);
+  if(pts.length>1)MAP.flyToBounds(pts,{padding:[40,40],maxZoom:11,duration:.8});else if(pts.length)MAP.flyTo(pts[0],11,{duration:.8})}
 function renderMap(){
-  const towns={};EVENTS.forEach(e=>{if(TOWNS[e.town])(towns[e.town]=towns[e.town]||[]).push(e)});
-  let pins="",label="";
-  for(const [t,list] of Object.entries(towns)){const [x,y]=TOWNS[t];const on=sel&&sel.town===t;
-    pins+=`<g class="pin" tabindex="0" role="button" data-id="${(on?sel:list[0]).id}" aria-label="${esc(t)}: ${esc(list.map(e=>e.title).join(", "))}">
-     <circle cx="${x}" cy="${y}" r="14" fill="transparent"/>${on?`<circle class="pulse" cx="${x}" cy="${y}" r="7" fill="none" stroke="#9e1848" stroke-width="1"/>`:""}
-     <circle class="pc" cx="${x}" cy="${y}" r="${on?6:3.5}" fill="${on?"#9e1848":"#fff"}" stroke="#9e1848" stroke-width="1.4"/></g>`;
-    if(on){const up=y>200;label=`<text x="${x}" y="${up?y-14:y+22}" text-anchor="middle" font-family="Figtree,sans-serif" font-size="13" font-weight="600" fill="#2a1a2e" paint-order="stroke" stroke="#f4f8f8" stroke-width="5">${esc(t)}</text>`}}
-  $("map").innerHTML=LAKE_SVG+pins+label}
+  if(!MAP)return;LAYER.clearLayers();const groups={};
+  EVENTS.forEach(e=>{const s=spot(e);if(!s)return;const k=s.join(",");(groups[k]=groups[k]||{s,list:[]}).list.push(e)});
+  Object.values(groups).forEach(g=>{const on=sel&&g.list.some(e=>e.id===sel.id);const first=on?sel:g.list[0];
+    const m=L.marker(g.s,{icon:L.divIcon({className:"pinwrap"+(on?" on":""),html:'<span class="p"></span>',iconSize:on?[24,24]:[24,24],iconAnchor:[12,12]}),
+      keyboard:true,title:g.list.map(e=>e.title).join(", "),alt:first.title,zIndexOffset:on?1000:0,riseOnHover:true});
+    const d=parse(first.date);
+    m.bindTooltip(`${MON[d.getMonth()].slice(0,3)} ${d.getDate()}: ${esc(first.title)}`,{className:"tip",direction:"top",offset:[0,-12],permanent:on});
+    m.on("click",()=>select(first.id));m.addTo(LAYER)});
+  const s=sel&&spot(sel);$("mapnote").hidden=!(sel&&!s);
+  if(sel&&!s)$("mapnote").textContent="This venue isn't pinned yet. Use Directions to find it.";
+  if(s)MAP.flyTo(s,sel.lat!=null?10.5:10,{duration:.8})}
 
 /* ---- Detail ---- */
 function renderDet(){
@@ -396,7 +410,6 @@ function renderDet(){
   const d=parse(e.date);
   $("det").innerHTML=`<p class="when">${DAY[d.getDay()]}, ${MON[d.getMonth()]} ${d.getDate()}, ${esc(hours(e))}${e.sample?" (sample)":""}</p>
    <h3>${esc(e.title)}</h3><p>${esc(e.venue||"")}</p><p class="addr">${esc(e.address||(e.town?e.town+", NY":""))}</p>
-   ${TOWNS[e.town]||!e.town?"":`<p class="note">${esc(e.town)} is just off this map.</p>`}
    <div class="pour"><b>Pouring</b>${esc(pouring(e))}</div>
    <div class="acts"><a class="btn wine" href="${esc(gcal(e))}" target="_blank" rel="noopener">Add to calendar</a><a class="btn" href="${esc(directions(e))}" target="_blank" rel="noopener">Directions</a>${e.link?`<a class="btn" href="${esc(e.link)}" target="_blank" rel="noopener">Event page</a>`:""}</div>`}
 
@@ -410,7 +423,7 @@ document.addEventListener("click",ev=>{
   const b=ev.target.closest("[data-id]");if(b){select(+b.dataset.id);return}
   const c=ev.target.closest("[data-day]");if(c)select(+c.dataset.day);
   const g=ev.target.closest("[data-goto]");if(g)setTimeout(()=>select(+g.dataset.goto,true),40)});
-$("map").addEventListener("keydown",ev=>{const p=ev.target.closest(".pin");if(p&&(ev.key==="Enter"||ev.key===" ")){ev.preventDefault();select(+p.dataset.id)}});
+$("allbtn").addEventListener("click",fitAll);
 $("prev").addEventListener("click",()=>{view=new Date(view.getFullYear(),view.getMonth()-1,1);renderCal()});
 $("next").addEventListener("click",()=>{view=new Date(view.getFullYear(),view.getMonth()+1,1);renderCal()});
 
@@ -452,7 +465,7 @@ $("cform").addEventListener("submit",ev=>{ev.preventDefault();const n=$("cname")
    .then(r=>{if(!r.ok)throw 0;er.textContent="Message sent. We'll reply by email.";ev.target.reset()}).catch(()=>{er.textContent="That didn't send. Try again in a minute."})});
 
 /* ---- Start: events in date order, past ones hidden ---- */
-$("map").innerHTML=LAKE_SVG;
+initMap();
 loadEvents().then(list=>{
   EVENTS=list.filter(e=>e.date&&parse(e.date)>=today).sort((a,b)=>(a.date+(a.start||"")).localeCompare(b.date+(b.start||""))).map((e,i)=>({...e,id:i}));
   renderUp();if(EVENTS.length)select(EVENTS[0].id);else{renderCal();renderMap();renderDet()}

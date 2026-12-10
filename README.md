@@ -17,9 +17,10 @@ A static site for GitHub Pages: Events (home), About, Makers, News and Contact. 
   ```
   Wineries: Chaos Cellars, Little Clover Wine Company, Vagabond Wines
   Town: Watkins Glen
+  Pin: 42.41806, -76.90056
   Link: https://instagram.com/p/...
   ```
-  Spell winery names exactly as on the Makers page so each winery card shows "Next pouring". `Town` places the map pin (Canandaigua, Naples, Branchport, Penn Yan, Hammondsport, Himrod, Dundee, Geneva, Waterloo, Seneca Falls, Romulus, Ovid, Lodi, Hector, Burdett, Watkins Glen, Union Springs, Aurora, King Ferry, Interlaken, Lansing, Trumansburg, Ithaca, Rochester). `Link` is optional.
+  Spell winery names exactly as on the Makers page so each winery card shows "Next pouring". `Town` places the map pin (Canandaigua, Naples, Branchport, Penn Yan, Hammondsport, Himrod, Dundee, Geneva, Waterloo, Seneca Falls, Romulus, Ovid, Lodi, Hector, Burdett, Watkins Glen, Union Springs, Aurora, King Ferry, Interlaken, Lansing, Trumansburg, Ithaca, Rochester). `Pin` puts the map marker exactly on the venue: in Google Maps, right-click the spot and click the numbers at the top to copy them. Without `Pin`, the marker goes to the town centre. `Link` is optional.
 
 Past events drop off automatically.
 
