@@ -37,3 +37,17 @@ Edit `data/members.json` (add `logo` as an image path, `website`, and `instagram
 2. Settings → Pages → deploy from the `main` branch, root folder.
 3. Settings → Pages → Custom domain: enter the domain and add the DNS records GitHub shows at your registrar. Turn on **Enforce HTTPS**.
 4. Connect the Contact form and email signup by pasting a form service URL (e.g. Formspree) and the email tool's signup URL into `CONFIG`.
+
+## Instagram feed
+
+The home page shows @winerieswithoutwalls posts through Behold (same as chaos-cellars.com):
+
+1. Sign up free at behold.so and connect the @winerieswithoutwalls Instagram account (it needs to be a Business or Creator account).
+2. Create a feed, set the layout (a grid of 6 or 8 posts works well), and copy its Feed ID.
+3. Paste it into `beholdFeedId` in the `CONFIG` block of `index.html`.
+
+Until then, the section shows a link to the Instagram account.
+
+## Member logos
+
+Put each logo in `assets/makers/` and set `logo` in `data/members.json` to its path. Transparent PNG or WebP, around 600px wide, looks best.

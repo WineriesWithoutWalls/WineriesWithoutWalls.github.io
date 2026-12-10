@@ -3,7 +3,7 @@
     "name": "Ball Vineyards",
     "maker": "",
     "makes": "Description to come.",
-    "logo": "",
+    "logo": "assets/makers/ball-vineyards.webp",
     "website": "",
     "instagram": ""
   },
@@ -27,9 +27,9 @@
     "name": "Chaos Cellars",
     "maker": "Ryan and Will",
     "makes": "Experimental, hybrid-focused natural wines that break category expectations.",
-    "logo": "",
-    "website": "",
-    "instagram": ""
+    "logo": "assets/makers/chaos-cellars.webp",
+    "website": "https://chaos-cellars.com",
+    "instagram": "chaoscellars"
   },
   {
     "name": "E. Keiko Doi",
@@ -59,7 +59,7 @@
     "name": "John Albert Wine",
     "maker": "John Monnier",
     "makes": "Aromatic whites and stainless-steel reds: Riesling, Chardonnay, Cabernet Franc.",
-    "logo": "",
+    "logo": "assets/makers/john-albert-wine.webp",
     "website": "",
     "instagram": ""
   },
@@ -67,7 +67,7 @@
     "name": "Little Clover Wine Company",
     "maker": "Erin McMurrough",
     "makes": "Traditional-method sparkling wines with long time on the lees.",
-    "logo": "",
+    "logo": "assets/makers/little-clover-wine-company.webp",
     "website": "",
     "instagram": ""
   },
@@ -75,7 +75,7 @@
     "name": "Navinnus Forty Two",
     "maker": "",
     "makes": "Description to come.",
-    "logo": "",
+    "logo": "assets/makers/navinnus-forty-two.webp",
     "website": "",
     "instagram": ""
   },
@@ -83,7 +83,7 @@
     "name": "Nine-Four Wines",
     "maker": "Josh Carlsen",
     "makes": "Chardonnay, Riesling, sparkling ros\u00e9 and red blends, native ferments and no new oak.",
-    "logo": "",
+    "logo": "assets/makers/nine-four-wines.webp",
     "website": "",
     "instagram": ""
   },
@@ -107,7 +107,7 @@
     "name": "Sylvan Farm & Cidery",
     "maker": "Josh Jenkins and Charlie Treichler",
     "makes": "Farm cider.",
-    "logo": "",
+    "logo": "assets/makers/sylvan-farm--cidery.webp",
     "website": "",
     "instagram": ""
   },
@@ -115,7 +115,7 @@
     "name": "Vagabond Wines",
     "maker": "Alex Bond",
     "makes": "Dry Riesling, sparkling piquette-style reds and tiny-lot experimental blends.",
-    "logo": "",
+    "logo": "assets/makers/vagabond-wines.webp",
     "website": "",
     "instagram": ""
   }
