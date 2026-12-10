@@ -1,14 +1,122 @@
 [
-  {"name": "Barry Family Cellars", "maker": "Ian Barry", "makes": "Pet-nat, Cabernet Franc and Chardonnay, made with minimal intervention from fruit grown close to home.", "logo": "", "website": "", "instagram": ""},
-  {"name": "Behemoth Farm Wine", "maker": "", "makes": "Description to come.", "logo": "", "website": "", "instagram": ""},
-  {"name": "Chaos Cellars", "maker": "Ryan and Will", "makes": "Experimental, hybrid-focused natural wines that break category expectations.", "logo": "", "website": "", "instagram": ""},
-  {"name": "Echelon Wine Farm", "maker": "Dillon Buckley and Theresa Kelley", "makes": "Description to come.", "logo": "", "website": "", "instagram": ""},
-  {"name": "Entelecheia Wine Cellars", "maker": "Matt Denci", "makes": "Sekt and Kabinett-style Riesling.", "logo": "", "website": "", "instagram": ""},
-  {"name": "John Albert Wine", "maker": "John Monnier", "makes": "Aromatic whites and stainless-steel reds: Riesling, Chardonnay, Cabernet Franc.", "logo": "", "website": "", "instagram": ""},
-  {"name": "Little Clover Wine Company", "maker": "Erin McMurrough", "makes": "Traditional-method sparkling wines with long time on the lees.", "logo": "", "website": "", "instagram": ""},
-  {"name": "Nine-Four Wines", "maker": "Josh Carlsen", "makes": "Chardonnay, Riesling, sparkling rosé and red blends, native ferments and no new oak.", "logo": "", "website": "", "instagram": ""},
-  {"name": "Onyare", "maker": "", "makes": "Description to come.", "logo": "", "website": "", "instagram": ""},
-  {"name": "Prism Cellars", "maker": "", "makes": "Description to come.", "logo": "", "website": "", "instagram": ""},
-  {"name": "Sylvan Farm & Cidery", "maker": "Josh Jenkins and Charlie Treichler", "makes": "Farm cider.", "logo": "", "website": "", "instagram": ""},
-  {"name": "Vagabond Wines", "maker": "Alex Bond", "makes": "Dry Riesling, sparkling piquette-style reds and tiny-lot experimental blends.", "logo": "", "website": "", "instagram": ""}
+  {
+    "name": "Ball Vineyards",
+    "maker": "",
+    "makes": "Description to come.",
+    "logo": "",
+    "website": "",
+    "instagram": ""
+  },
+  {
+    "name": "Barry Family Cellars",
+    "maker": "Ian Barry",
+    "makes": "Pet-nat, Cabernet Franc and Chardonnay, made with minimal intervention from fruit grown close to home.",
+    "logo": "",
+    "website": "",
+    "instagram": ""
+  },
+  {
+    "name": "Behemoth Farm Wine",
+    "maker": "",
+    "makes": "Description to come.",
+    "logo": "",
+    "website": "",
+    "instagram": ""
+  },
+  {
+    "name": "Chaos Cellars",
+    "maker": "Ryan and Will",
+    "makes": "Experimental, hybrid-focused natural wines that break category expectations.",
+    "logo": "",
+    "website": "",
+    "instagram": ""
+  },
+  {
+    "name": "E. Keiko Doi",
+    "maker": "",
+    "makes": "Description to come.",
+    "logo": "",
+    "website": "",
+    "instagram": ""
+  },
+  {
+    "name": "Echelon Wine Farm",
+    "maker": "Dillon Buckley and Theresa Kelley",
+    "makes": "Description to come.",
+    "logo": "",
+    "website": "",
+    "instagram": ""
+  },
+  {
+    "name": "Entelecheia Wine Cellars",
+    "maker": "Matt Denci",
+    "makes": "Sekt and Kabinett-style Riesling.",
+    "logo": "",
+    "website": "",
+    "instagram": ""
+  },
+  {
+    "name": "John Albert Wine",
+    "maker": "John Monnier",
+    "makes": "Aromatic whites and stainless-steel reds: Riesling, Chardonnay, Cabernet Franc.",
+    "logo": "",
+    "website": "",
+    "instagram": ""
+  },
+  {
+    "name": "Little Clover Wine Company",
+    "maker": "Erin McMurrough",
+    "makes": "Traditional-method sparkling wines with long time on the lees.",
+    "logo": "",
+    "website": "",
+    "instagram": ""
+  },
+  {
+    "name": "Navinnus Forty Two",
+    "maker": "",
+    "makes": "Description to come.",
+    "logo": "",
+    "website": "",
+    "instagram": ""
+  },
+  {
+    "name": "Nine-Four Wines",
+    "maker": "Josh Carlsen",
+    "makes": "Chardonnay, Riesling, sparkling ros\u00e9 and red blends, native ferments and no new oak.",
+    "logo": "",
+    "website": "",
+    "instagram": ""
+  },
+  {
+    "name": "Onyare",
+    "maker": "",
+    "makes": "Description to come.",
+    "logo": "",
+    "website": "",
+    "instagram": ""
+  },
+  {
+    "name": "Prism Cellars",
+    "maker": "",
+    "makes": "Description to come.",
+    "logo": "",
+    "website": "",
+    "instagram": ""
+  },
+  {
+    "name": "Sylvan Farm & Cidery",
+    "maker": "Josh Jenkins and Charlie Treichler",
+    "makes": "Farm cider.",
+    "logo": "",
+    "website": "",
+    "instagram": ""
+  },
+  {
+    "name": "Vagabond Wines",
+    "maker": "Alex Bond",
+    "makes": "Dry Riesling, sparkling piquette-style reds and tiny-lot experimental blends.",
+    "logo": "",
+    "website": "",
+    "instagram": ""
+  }
 ]

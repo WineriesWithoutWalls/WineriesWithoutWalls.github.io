@@ -89,7 +89,8 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .row .flag{display:inline-block;font:500 13px Figtree,sans-serif;color:var(--wine);border:1px solid var(--wine);border-radius:999px;padding:1px 10px;margin-bottom:8px}
 .row .flag.sample{color:var(--faint);border-color:var(--line)}
 .row .where{margin:6px 0 0;color:var(--ink)}
-.row .who{margin:2px 0 0;color:var(--soft);font-size:15px}
+.row .who{margin:2px 0 0;color:var(--soft);font-size:15px;max-width:62ch}
+.row .price{margin:2px 0 4px;font-weight:500;color:var(--wine)}
 .row .acts{display:flex;flex-direction:column;gap:8px;align-items:stretch;min-width:170px}
 .empty{padding:28px 0;color:var(--soft)}
 @media(max-width:760px){.row{grid-template-columns:72px minmax(0,1fr);gap:4px 20px;align-items:start}.cal-date .d{font-size:48px}
@@ -358,7 +359,7 @@ function fromGoogle(it){
   const loc=String(it.location||""),parts=loc.split(",").map(x=>x.trim()).filter(Boolean);
   const town=field("Town")||Object.keys(TOWNS).find(t=>loc.toLowerCase().includes(t.toLowerCase()))||"";
   const pin=(field("Pin").match(/-?\d+(\.\d+)?/g)||[]).map(Number);
-  return {title:it.summary||"Pop-up",date:dt.slice(0,10),start:s.dateTime?dt.slice(11,16):"",end:en.dateTime?en.dateTime.slice(11,16):"",venue:parts[0]||"Venue to be announced",address:parts.slice(1).join(", "),town,wineries:field("Wineries").split(",").map(x=>x.trim()).filter(Boolean),link:field("Link"),lat:pin.length===2?pin[0]:null,lng:pin.length===2?pin[1]:null,sample:false}}
+  return {title:it.summary||"Pop-up",date:dt.slice(0,10),start:s.dateTime?dt.slice(11,16):"",end:en.dateTime?en.dateTime.slice(11,16):"",venue:parts[0]||"Venue to be announced",address:parts.slice(1).join(", "),town,wineries:field("Wineries").split(",").map(x=>x.trim()).filter(Boolean),link:field("Link"),price:field("Tickets"),extra:field("Also"),flyer:field("Flyer"),lat:pin.length===2?pin[0]:null,lng:pin.length===2?pin[1]:null,sample:false}}
 function loadEvents(){
   if(CONFIG.googleCalendarId&&CONFIG.googleApiKey){
     const u=`https://www.googleapis.com/calendar/v3/calendars/${encodeURIComponent(CONFIG.googleCalendarId)}/events?`+new URLSearchParams({key:CONFIG.googleApiKey,singleEvents:"true",orderBy:"startTime",timeMin:today.toISOString(),maxResults:"250",timeZone:"America/New_York"});
@@ -373,8 +374,8 @@ function renderUp(){
   $("up").innerHTML=n.length?n.map((e,i)=>{const d=parse(e.date);return `<li class="row">
    <div class="cal-date"><span class="m">${MON[d.getMonth()].slice(0,3)}</span><span class="d">${d.getDate()}</span><span class="w">${DAY[d.getDay()]}</span></div>
    <div>${i===0?'<span class="flag">Next up</span><br>':e.sample?'<span class="flag sample">Sample</span><br>':""}<h3>${esc(e.title)}</h3>
-    <p class="where">${esc(place(e))}, ${esc(hours(e))}</p><p class="who">Pouring: ${esc(pouring(e))}</p></div>
-   <div class="acts"><a class="btn wine" href="${esc(gcal(e))}" target="_blank" rel="noopener">Add to calendar</a><button class="btn" data-show="${e.id}">See on the map</button></div></li>`}).join("")
+    <p class="where">${esc(place(e))}, ${esc(hours(e))}</p>${e.price?`<p class="price">Tickets ${esc(e.price)}</p>`:""}<p class="who">Pouring: ${esc(pouring(e))}</p>${e.extra?`<p class="who">${esc(e.extra)}</p>`:""}</div>
+   <div class="acts"><a class="btn wine" href="${esc(gcal(e))}" target="_blank" rel="noopener">Add to calendar</a><button class="btn" data-show="${e.id}">See on the map</button>${e.flyer?`<a class="txt" href="${esc(e.flyer)}" target="_blank" rel="noopener" style="text-align:center">View the flyer</a>`:""}</div></li>`}).join("")
    :'<li class="empty">No pop-ups are booked right now. Join the list below and you\'ll hear as soon as one is.</li>';
   $("samplenote").hidden=!n.some(e=>e.sample)}
 
@@ -424,8 +425,9 @@ function renderDet(){
   const d=parse(e.date);
   $("det").innerHTML=`<p class="when">${DAY[d.getDay()]}, ${MON[d.getMonth()]} ${d.getDate()}, ${esc(hours(e))}${e.sample?" (sample)":""}</p>
    <h3>${esc(e.title)}</h3><p>${esc(e.venue||"")}</p><p class="addr">${esc(e.address||(e.town?e.town+", NY":""))}</p>
-   <div class="pour"><b>Pouring</b>${esc(pouring(e))}</div>
-   <div class="acts"><a class="btn wine" href="${esc(gcal(e))}" target="_blank" rel="noopener">Add to calendar</a><a class="btn" href="${esc(directions(e))}" target="_blank" rel="noopener">Directions</a>${e.link?`<a class="btn" href="${esc(e.link)}" target="_blank" rel="noopener">Event page</a>`:""}</div>`}
+   ${e.price?`<p style="margin-top:10px;font-weight:500;color:var(--wine)">Tickets ${esc(e.price)}</p>`:""}
+   <div class="pour"><b>Pouring</b>${esc(pouring(e))}${e.extra?`<p class="addr" style="margin-top:8px">${esc(e.extra)}</p>`:""}</div>
+   <div class="acts"><a class="btn wine" href="${esc(gcal(e))}" target="_blank" rel="noopener">Add to calendar</a><a class="btn" href="${esc(directions(e))}" target="_blank" rel="noopener">Directions</a>${e.link?`<a class="btn" href="${esc(e.link)}" target="_blank" rel="noopener">Event page</a>`:""}${e.flyer?`<a class="btn" href="${esc(e.flyer)}" target="_blank" rel="noopener">Flyer</a>`:""}</div>`}
 
 function select(id,scroll){sel=EVENTS.find(e=>e.id===id)||null;
   if(sel){const d=parse(sel.date);view=new Date(d.getFullYear(),d.getMonth(),1)}
