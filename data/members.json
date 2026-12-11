@@ -1,7 +1,7 @@
 [
   {
     "name": "Ball Vineyards",
-    "maker": "",
+    "maker": "Mary and George Ball",
     "makes": "Description to come.",
     "logo": "assets/makers/ball-vineyards.webp",
     "website": "",
@@ -17,7 +17,7 @@
   },
   {
     "name": "Behemoth Farm Wine",
-    "maker": "",
+    "maker": "Ian McCarthy",
     "makes": "Description to come.",
     "logo": "",
     "website": "",
@@ -25,7 +25,7 @@
   },
   {
     "name": "Chaos Cellars",
-    "maker": "Ryan and Will",
+    "maker": "Ryan Sandroni and Will Jenkins",
     "makes": "Experimental, hybrid-focused natural wines that break category expectations.",
     "logo": "assets/makers/chaos-cellars.webp",
     "website": "https://chaos-cellars.com",
@@ -33,7 +33,7 @@
   },
   {
     "name": "E. Keiko Doi",
-    "maker": "",
+    "maker": "Emily Doi",
     "makes": "Description to come.",
     "logo": "",
     "website": "",
@@ -73,7 +73,7 @@
   },
   {
     "name": "Navinnus Forty Two",
-    "maker": "",
+    "maker": "Niki Black",
     "makes": "Description to come.",
     "logo": "assets/makers/navinnus-forty-two.webp",
     "website": "https://www.navinnus42.com/",
@@ -89,7 +89,7 @@
   },
   {
     "name": "Onyare",
-    "maker": "",
+    "maker": "Thijs Verschuuren and Katie Cook",
     "makes": "Description to come.",
     "logo": "assets/makers/onyare.webp",
     "website": "https://www.onyarewine.com/",
@@ -97,7 +97,7 @@
   },
   {
     "name": "Prism Cellars",
-    "maker": "",
+    "maker": "Samuel Ehrenreich",
     "makes": "Description to come.",
     "logo": "assets/makers/prism-cellars.webp",
     "website": "https://www.prismcellars.com/",
