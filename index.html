@@ -335,6 +335,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
         <label>Email<input id="cemail" type="email" autocomplete="email"></label>
         <label>What's this about?<select id="ctopic"><option>Hosting a pop-up</option><option>Press</option><option>Joining the group</option><option>Something else</option></select></label>
         <label>Message<textarea id="cmsg"></textarea></label>
+        <input type="text" id="cgotcha" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
         <p class="err" id="cerr" aria-live="polite"></p>
         <div><button class="btn wine" type="submit">Send message</button></div>
       </form>
@@ -367,7 +368,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:8px 24px;flex-wrap:w
 <script>
 {
 /* ---- Settings: fill these in once the group's accounts exist ---- */
-const CONFIG={googleCalendarId:"",googleApiKey:"",contactEndpoint:"",signupEndpoint:"",
+const CONFIG={googleCalendarId:"",googleApiKey:"",contactEndpoint:"https://formspree.io/f/xzegjyvk",signupEndpoint:"",
   goatcounterCode:"winerieswithoutwalls", // analytics: the site code from goatcounter.com
   beholdFeedId:""   // Instagram feed: the Feed ID from behold.so for @winerieswithoutwalls
 };
@@ -532,7 +533,7 @@ if(LIVE&&CONFIG.goatcounterCode){window.goatcounter={no_onload:true};
   s.setAttribute("data-goatcounter",`https://${CONFIG.goatcounterCode}.goatcounter.com/count`);
   s.onload=()=>gcQ.splice(0).forEach(track);document.head.append(s)}
 const slugify=t=>String(t||"").toLowerCase().replace(/&/g,"and").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
-const LABEL={"tickets":"Buy tickets","calendar":"Add to calendar","directions":"Directions","flyer":"Viewed flyer","event-page":"Event page","member-website":"Member website","member-instagram":"Member Instagram","www-instagram":"Our Instagram","signup":"Email signup","outbound":"Outside link"};
+const LABEL={"tickets":"Buy tickets","calendar":"Add to calendar","directions":"Directions","flyer":"Viewed flyer","event-page":"Event page","member-website":"Member website","member-instagram":"Member Instagram","www-instagram":"Our Instagram","signup":"Email signup","contact":"Contact form","outbound":"Outside link"};
 function trackClick(kind,what){track({path:`click/${kind}/${slugify(what)}`,title:`${LABEL[kind]||kind}: ${what}`,event:true})}
 document.addEventListener("click",ev=>{
   const t=ev.target.closest("[data-track]");if(t){trackClick(t.dataset.track,t.dataset.ev||"");return}
@@ -554,13 +555,16 @@ $("signup").addEventListener("submit",ev=>{ev.preventDefault();const v=$("semail
   if(!okEmail(v)){m.textContent="Enter a full email address, like you@example.com.";$("semail").focus();return}
   if(!CONFIG.signupEndpoint){m.textContent="Signup isn't connected yet. It will go to the group's email tool once that's set up.";return}
   fetch(CONFIG.signupEndpoint,{method:"POST",body:new URLSearchParams({email:v})}).then(()=>{m.textContent="You're on the list. See you at the next pop-up.";trackClick("signup","joined")}).catch(()=>{m.textContent="That didn't go through. Try again in a minute."})});
-$("cform").addEventListener("submit",ev=>{ev.preventDefault();const n=$("cname").value.trim(),e=$("cemail").value,msg=$("cmsg").value.trim(),er=$("cerr");
+$("cform").addEventListener("submit",ev=>{ev.preventDefault();const n=$("cname").value.trim(),e=$("cemail").value,msg=$("cmsg").value.trim(),er=$("cerr"),btn=ev.target.querySelector("button[type=submit]");
   if(!n){er.textContent="Add your name.";$("cname").focus();return}
   if(!okEmail(e)){er.textContent="Add a full email address so we can reply.";$("cemail").focus();return}
   if(!msg){er.textContent="Write a short message.";$("cmsg").focus();return}
   if(!CONFIG.contactEndpoint){er.textContent="The form isn't connected yet. It will send to the group's inbox once that's set up.";return}
-  fetch(CONFIG.contactEndpoint,{method:"POST",headers:{Accept:"application/json"},body:new URLSearchParams({name:n,email:e,topic:$("ctopic").value,message:msg})})
-   .then(r=>{if(!r.ok)throw 0;er.textContent="Message sent. We'll reply by email.";ev.target.reset()}).catch(()=>{er.textContent="That didn't send. Try again in a minute."})});
+  const topic=$("ctopic").value;btn.disabled=true;btn.textContent="Sending...";er.textContent="";
+  fetch(CONFIG.contactEndpoint,{method:"POST",headers:{Accept:"application/json"},body:new URLSearchParams({name:n,email:e.trim(),topic,message:msg,_subject:"WWW website: "+topic,_gotcha:$("cgotcha").value})})
+   .then(r=>r.json().catch(()=>({})).then(j=>{if(!r.ok)throw j;er.textContent="Message sent. We'll reply by email.";ev.target.reset();trackClick("contact",topic)}))
+   .catch(j=>{const m=j&&j.errors&&j.errors.map(x=>x.message).filter(Boolean).join(" ");er.textContent=m?"That didn't send: "+m:"That didn't send. Try again in a minute."})
+   .finally(()=>{btn.disabled=false;btn.textContent="Send message"})});
 
 /* ---- Start: events in date order, past ones hidden ---- */
 initMap();
