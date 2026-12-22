@@ -299,6 +299,9 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 <style>
 .posts{list-style:none;padding:0;margin:40px 0 0;max-width:780px;border-top:1px solid var(--ink)}
 .post{padding:28px 0;border-bottom:1px solid var(--line)}
+.post.pic{display:grid;grid-template-columns:200px minmax(0,1fr);gap:28px;align-items:start}
+.post .thumb{display:block;width:100%;height:auto;border-radius:8px;box-shadow:0 6px 20px rgba(42,26,46,.16)}
+@media(max-width:640px){.post.pic{grid-template-columns:minmax(0,1fr);gap:18px}.post .thumb{max-width:220px}}
 .post .meta{font-size:14px;color:var(--faint);display:flex;gap:14px;flex-wrap:wrap}
 .post .by{color:var(--wine);font-weight:500}
 .post h3{font-size:32px;margin:8px 0 8px}
@@ -511,8 +514,8 @@ function renderMakers(ms){
 function renderNews(ps){
   ps.sort((a,b)=>(b.date||"").localeCompare(a.date||""));
   $("posts").innerHTML=ps.map(p=>{const d=p.date?parse(p.date):null;
-   return `<li class="post"><div class="meta"><span class="by">${esc(p.by)}</span>${d?`<span>${MON[d.getMonth()]} ${d.getDate()}, ${d.getFullYear()}</span>`:""}${p.sample?"<span>Sample post</span>":""}</div>
-    <h3>${esc(p.title)}</h3><p>${esc(p.body)}</p>${p.link?`<a href="${esc(p.link)}" target="_blank" rel="noopener">Read the article</a>`:""}</li>`}).join("")}
+   return `<li class="post${p.image?" pic":""}">${p.image?`<img class="thumb" src="${esc(p.image)}" alt="${esc(p.imageAlt||"")}" loading="lazy">`:""}<div><div class="meta"><span class="by">${esc(p.by)}</span>${p.dateLabel?`<span>${esc(p.dateLabel)}</span>`:d?`<span>${MON[d.getMonth()]} ${d.getDate()}, ${d.getFullYear()}</span>`:""}${p.sample?"<span>Sample post</span>":""}</div>
+    <h3>${esc(p.title)}</h3><p>${esc(p.body)}</p>${p.link?`<a href="${esc(p.link)}" target="_blank" rel="noopener">Read the article</a>`:""}</div></li>`}).join("")}
 
 /* ---- Instagram (Behold.so feed, same setup as chaos-cellars.com) ---- */
 (()=>{const box=$("igfeed");

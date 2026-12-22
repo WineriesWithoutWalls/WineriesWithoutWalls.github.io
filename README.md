@@ -30,7 +30,7 @@ Past events drop off automatically.
 
 ## Members and news
 
-Edit `data/members.json` (add `logo` as an image path, `website`, and `instagram` handle) and `data/news.json` (a member brand's name goes in `by`).
+Edit `data/members.json` (add `logo` as an image path, `website`, and `instagram` handle) and `data/news.json` (a member brand's name goes in `by`). In a news entry, `date` sets the order (newest first), and two optional fields are `dateLabel` (shown instead of the date, e.g. "Fall 2026") and `image` (a thumbnail path in `assets/news/`, with a short description in `imageAlt`).
 
 ## Go live with your own domain
 
