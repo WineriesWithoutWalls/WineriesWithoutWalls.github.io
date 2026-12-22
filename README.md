@@ -26,7 +26,7 @@ A static site for GitHub Pages: Events (home), About, Makers, News and Contact. 
   ```
   Spell winery names exactly as on the Makers page so each winery card shows "Next pouring". `Town` places the map pin (Canandaigua, Naples, Branchport, Penn Yan, Hammondsport, Himrod, Dundee, Geneva, Waterloo, Seneca Falls, Romulus, Ovid, Lodi, Hector, Burdett, Watkins Glen, Union Springs, Aurora, King Ferry, Interlaken, Lansing, Trumansburg, Ithaca, Rochester). `Pin` puts the map marker exactly on the venue: in Google Maps, right-click the spot and click the numbers at the top to copy them. Without `Pin`, the marker goes to the town centre. `Tickets`, `Buy`, `Also`, `Flyer` and `Link` are optional. `Buy` adds a "Buy tickets" button. For `Flyer`, upload the image to the `assets/events` folder on GitHub (Add file → Upload files) and write its path, e.g. `Flyer: assets/events/winter-winederland-2026.jpg`. A portrait JPG around 1100px wide loads fastest.
 
-Past events drop off automatically.
+Past events drop off automatically. In `data/events.json`, leave `date` empty (`""`) for an event whose date isn't set: it shows as "Date TBD" after the dated events, with a map pin but no calendar entry.
 
 ## Members and news
 

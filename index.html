@@ -84,6 +84,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .cal-date{font-family:"Instrument Serif",serif;text-align:left;line-height:1}
 .cal-date .m{display:block;font:500 14px Figtree,sans-serif;color:var(--wine);margin-bottom:4px}
 .cal-date .d{font-size:64px}
+.cal-date .d.tbd{font-size:44px}
 .cal-date .w{display:block;font:400 14px Figtree,sans-serif;color:var(--soft);margin-top:6px}
 .row h3{font-size:clamp(26px,2.6vw,32px)}
 .row .flag{display:inline-block;font:500 13px Figtree,sans-serif;color:var(--wine);border:1px solid var(--wine);border-radius:999px;padding:1px 10px;margin-bottom:8px}
@@ -98,7 +99,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .fly span{display:block;text-align:center;font-size:13px;font-weight:500;color:var(--wine);padding:6px 0}
 .row .acts{display:flex;flex-direction:column;gap:8px;align-items:stretch;min-width:170px}
 .empty{padding:28px 0;color:var(--soft)}
-@media(max-width:760px){.row{grid-template-columns:72px minmax(0,1fr);gap:4px 20px;align-items:start}.cal-date .d{font-size:48px}
+@media(max-width:760px){.row{grid-template-columns:72px minmax(0,1fr);gap:4px 20px;align-items:start}.cal-date .d{font-size:48px}.cal-date .d.tbd{font-size:34px}
  .row .fly{grid-column:2;width:100%;max-width:300px;margin-top:12px}.row .fly img{aspect-ratio:auto;max-height:none}
  .row .acts{grid-column:1/-1;flex-direction:row;flex-wrap:wrap;margin-top:14px;min-width:0}.row .acts .btn{flex:1 1 140px}}
 </style>
@@ -416,13 +417,13 @@ let EVENTS=[],sel=null,view=new Date(today.getFullYear(),today.getMonth(),1);
 
 /* ---- Next three ---- */
 function renderUp(){
-  const n=EVENTS.slice(0,3);
-  $("up").innerHTML=n.length?n.map((e,i)=>{const d=parse(e.date);return `<li class="row">
-   <div class="cal-date"><span class="m">${MON[d.getMonth()].slice(0,3)}</span><span class="d">${d.getDate()}</span><span class="w">${DAY[d.getDay()]}</span></div>
-   <div>${i===0?'<span class="flag">Next up</span><br>':e.sample?'<span class="flag sample">Sample</span><br>':""}<h3>${esc(e.title)}</h3>
-    <p class="where">${esc(place(e))}, ${esc(hours(e))}</p>${e.price?`<p class="price">Tickets ${esc(e.price)}</p>`:""}<p class="who">Pouring: ${esc(pouring(e))}</p>${e.extra?`<p class="who">${esc(e.extra)}</p>`:""}</div>
+  const n=[...EVENTS.filter(e=>e.date).slice(0,3),...EVENTS.filter(e=>!e.date)]; // events with no date yet always show, last
+  $("up").innerHTML=n.length?n.map((e,i)=>{const d=e.date?parse(e.date):null;return `<li class="row">
+   <div class="cal-date">${d?`<span class="m">${MON[d.getMonth()].slice(0,3)}</span><span class="d">${d.getDate()}</span><span class="w">${DAY[d.getDay()]}</span>`:'<span class="m">Date</span><span class="d tbd">TBD</span>'}</div>
+   <div>${i===0&&d?'<span class="flag">Next up</span><br>':e.sample?'<span class="flag sample">Sample</span><br>':""}<h3>${esc(e.title)}</h3>
+    <p class="where">${esc(place(e))}${d?", "+esc(hours(e)):""}</p>${e.price?`<p class="price">Tickets ${esc(e.price)}</p>`:""}<p class="who">Pouring: ${esc(pouring(e))}</p>${e.extra?`<p class="who">${esc(e.extra)}</p>`:""}</div>
    ${e.flyer?`<button class="fly" type="button" data-flyer="${esc(e.flyer)}" data-track="flyer" data-ev="${esc(e.title)}" data-alt="${esc(e.title)} flyer" aria-label="View the ${esc(e.title)} flyer"><img src="${esc(e.flyer)}" alt="" loading="lazy"><span>View flyer</span></button>`:"<span></span>"}
-   <div class="acts">${e.tickets?`<a class="btn wine" href="${esc(e.tickets)}" data-track="tickets" data-ev="${esc(e.title)}" target="_blank" rel="noopener">Buy tickets</a><a class="btn" href="${esc(gcal(e))}" data-track="calendar" data-ev="${esc(e.title)}" target="_blank" rel="noopener">Add to calendar</a>`:`<a class="btn wine" href="${esc(gcal(e))}" data-track="calendar" data-ev="${esc(e.title)}" target="_blank" rel="noopener">Add to calendar</a>`}<button class="btn" data-show="${e.id}">See on the map</button></div></li>`}).join("")
+   <div class="acts">${e.tickets?`<a class="btn wine" href="${esc(e.tickets)}" data-track="tickets" data-ev="${esc(e.title)}" target="_blank" rel="noopener">Buy tickets</a>${e.date?`<a class="btn" href="${esc(gcal(e))}" data-track="calendar" data-ev="${esc(e.title)}" target="_blank" rel="noopener">Add to calendar</a>`:""}`:e.date?`<a class="btn wine" href="${esc(gcal(e))}" data-track="calendar" data-ev="${esc(e.title)}" target="_blank" rel="noopener">Add to calendar</a>`:""}<button class="btn" data-show="${e.id}">See on the map</button></div></li>`}).join("")
    :'<li class="empty">No pop-ups are booked right now. Join the list below and you\'ll hear as soon as one is.</li>';
   $("samplenote").hidden=!n.some(e=>e.sample)}
 
@@ -459,8 +460,8 @@ function renderMap(){
   Object.values(groups).forEach(g=>{const on=sel&&g.list.some(e=>e.id===sel.id);const first=on?sel:g.list[0];
     const m=L.marker(g.s,{icon:L.divIcon({className:"pinwrap"+(on?" on":""),html:'<span class="p"></span>',iconSize:on?[24,24]:[24,24],iconAnchor:[12,12]}),
       keyboard:true,title:g.list.map(e=>e.title).join(", "),alt:first.title,zIndexOffset:on?1000:0,riseOnHover:true});
-    const d=parse(first.date);
-    m.bindTooltip(`${MON[d.getMonth()].slice(0,3)} ${d.getDate()}: ${esc(first.title)}`,{className:"tip",direction:"top",offset:[0,-12],permanent:on});
+    const d=first.date?parse(first.date):null;
+    m.bindTooltip(`${d?MON[d.getMonth()].slice(0,3)+" "+d.getDate():"Date TBD"}: ${esc(first.title)}`,{className:"tip",direction:"top",offset:[0,-12],permanent:on});
     m.on("click",()=>select(first.id));m.addTo(LAYER)});
   const s=sel&&spot(sel);$("mapnote").hidden=!(sel&&!s);
   if(sel&&!s)$("mapnote").textContent="This venue isn't pinned yet. Use Directions to find it.";
@@ -469,16 +470,16 @@ function renderMap(){
 /* ---- Detail ---- */
 function renderDet(){
   const e=sel;if(!e){$("det").innerHTML='<p class="addr">Choose an event on the calendar.</p>';return}
-  const d=parse(e.date);
-  $("det").innerHTML=`<p class="when">${DAY[d.getDay()]}, ${MON[d.getMonth()]} ${d.getDate()}, ${esc(hours(e))}${e.sample?" (sample)":""}</p>
+  const d=e.date?parse(e.date):null;
+  $("det").innerHTML=`<p class="when">${d?`${DAY[d.getDay()]}, ${MON[d.getMonth()]} ${d.getDate()}, ${esc(hours(e))}`:"Date TBD"}${e.sample?" (sample)":""}</p>
    <h3>${esc(e.title)}</h3><p>${esc(e.venue||"")}</p><p class="addr">${esc(e.address||(e.town?e.town+", NY":""))}</p>
    ${e.price?`<p style="margin-top:10px;font-weight:500;color:var(--wine)">Tickets ${esc(e.price)}</p>`:""}
    <div class="pour"><b>Pouring</b>${esc(pouring(e))}${e.extra?`<p class="addr" style="margin-top:8px">${esc(e.extra)}</p>`:""}</div>
-   <div class="acts">${e.tickets?`<a class="btn wine" href="${esc(e.tickets)}" data-track="tickets" data-ev="${esc(e.title)}" target="_blank" rel="noopener">Buy tickets</a><a class="btn" href="${esc(gcal(e))}" data-track="calendar" data-ev="${esc(e.title)}" target="_blank" rel="noopener">Add to calendar</a>`:`<a class="btn wine" href="${esc(gcal(e))}" data-track="calendar" data-ev="${esc(e.title)}" target="_blank" rel="noopener">Add to calendar</a>`}<a class="btn" href="${esc(directions(e))}" data-track="directions" data-ev="${esc(e.title)}" target="_blank" rel="noopener">Directions</a>${e.link?`<a class="btn" href="${esc(e.link)}" data-track="event-page" data-ev="${esc(e.title)}" target="_blank" rel="noopener">Event page</a>`:""}</div>
+   <div class="acts">${e.tickets?`<a class="btn wine" href="${esc(e.tickets)}" data-track="tickets" data-ev="${esc(e.title)}" target="_blank" rel="noopener">Buy tickets</a>${e.date?`<a class="btn" href="${esc(gcal(e))}" data-track="calendar" data-ev="${esc(e.title)}" target="_blank" rel="noopener">Add to calendar</a>`:""}`:e.date?`<a class="btn wine" href="${esc(gcal(e))}" data-track="calendar" data-ev="${esc(e.title)}" target="_blank" rel="noopener">Add to calendar</a>`:""}<a class="btn" href="${esc(directions(e))}" data-track="directions" data-ev="${esc(e.title)}" target="_blank" rel="noopener">Directions</a>${e.link?`<a class="btn" href="${esc(e.link)}" data-track="event-page" data-ev="${esc(e.title)}" target="_blank" rel="noopener">Event page</a>`:""}</div>
    ${e.flyer?`<button class="fly detfly" type="button" data-flyer="${esc(e.flyer)}" data-track="flyer" data-ev="${esc(e.title)}" data-alt="${esc(e.title)} flyer" aria-label="View the ${esc(e.title)} flyer"><img src="${esc(e.flyer)}" alt=""><span>View flyer</span></button>`:""}`}
 
 function select(id,scroll){sel=EVENTS.find(e=>e.id===id)||null;
-  if(sel){const d=parse(sel.date);view=new Date(d.getFullYear(),d.getMonth(),1)}
+  if(sel&&sel.date){const d=parse(sel.date);view=new Date(d.getFullYear(),d.getMonth(),1)}
   renderCal();renderMap();renderDet();
   if(scroll)$("calendar").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"})}
 
@@ -505,7 +506,7 @@ $("thism").addEventListener("click",()=>{view=thisMonth;renderCal()});
 /* ---- Makers (alphabetical) and news (newest first) ---- */
 function renderMakers(ms){
   ms.sort((a,b)=>a.name.localeCompare(b.name,undefined,{sensitivity:"base"}));
-  const nextFor=n=>EVENTS.find(e=>(e.wineries||[]).includes(n));
+  const nextFor=n=>EVENTS.find(e=>e.date&&(e.wineries||[]).includes(n));
   $("mkgrid").innerHTML=ms.map(m=>{const nx=nextFor(m.name),ig=(m.instagram||"").replace(/^@/,"");
    return `<article class="mk"><div class="mono">${m.logo?`<img src="${esc(m.logo)}" alt="${esc(m.name)} logo" loading="lazy">`:`<span class="ini" aria-hidden="true">${esc(initials(m.name))}</span>`}</div><div class="mkb">
     <h3>${esc(m.name)}</h3>${m.maker?`<p class="by">${esc(m.maker)}</p>`:""}<p>${esc(m.makes)}</p>
@@ -572,7 +573,7 @@ $("cform").addEventListener("submit",ev=>{ev.preventDefault();const n=$("cname")
 /* ---- Start: events in date order, past ones hidden ---- */
 initMap();
 loadEvents().then(list=>{
-  EVENTS=list.filter(e=>e.date&&parse(e.date)>=today).sort((a,b)=>(a.date+(a.start||"")).localeCompare(b.date+(b.start||""))).map((e,i)=>({...e,id:i}));
+  EVENTS=list.filter(e=>!e.date||parse(e.date)>=today).sort((a,b)=>((a.date||"9999")+(a.start||"")).localeCompare((b.date||"9999")+(b.start||""))).map((e,i)=>({...e,id:i}));
   renderUp();if(EVENTS.length)select(EVENTS[0].id);else{renderMap();renderDet()}
   view=new Date(today.getFullYear(),today.getMonth(),1);renderCal();
 }).catch(()=>{$("up").innerHTML='<li class="empty">Events didn\'t load. Refresh the page to try again.</li>';renderCal()})
